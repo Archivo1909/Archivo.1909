@@ -99,7 +99,14 @@ nav ul a{padding:.4rem .5rem;font-size:.8rem}
 .vid{display:block;text-decoration:none;color:var(--text)}.vid h3{margin:.6rem 0}
 .pc h4{margin:1.2rem 0 .2rem;font:400 .75rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-hover)}.pc p{margin:0}
 
-@media(min-width:1100px){body{padding-left:300px}#sb{transform:none!important;visibility:visible!important}#sbt,#sbx,#sbs{display:none}}
+@media(min-width:1100px){
+body{padding-left:300px;transition:padding-left .4s cubic-bezier(.2,.7,.2,1)}
+#sb{transform:none!important;visibility:visible!important}
+#sbs,#sbt{display:none}
+body.sbhide{padding-left:0}
+body.sbhide #sb{transform:translateX(-104%)!important;visibility:hidden!important}
+body.sbhide #sbt{display:inline-block}
+}
 #sb{position:fixed;inset:0 auto 0 0;width:min(88vw,300px);z-index:40;display:flex;flex-direction:column;gap:1.3rem;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 1rem 1.5rem;overflow-y:auto;background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-right:1px solid var(--border);transform:translateX(-104%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
 #sb.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .sbh{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}.sb .logo,#sb .logo{font:700 1.3rem/1.05 Fraunces,serif;color:var(--heading);text-decoration:none}
@@ -121,13 +128,48 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 #pi.sw{animation:sw .55s cubic-bezier(.2,.7,.2,1)}@keyframes sw{from{opacity:0;transform:scale(.88) rotate(-3deg)}}
 #pi .hs circle{stroke-width:1.5}#pi .hs.sel circle{animation:pl 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{transform:scale(1.4)}}
 .tw{overflow-x:auto;margin-top:1.5rem}.cmp{width:100%;border-collapse:collapse;min-width:600px}.cmp th,.cmp td{padding:.9rem 1rem;border-bottom:1px solid var(--divider);text-align:left;font-size:.95rem;vertical-align:top}.cmp thead th{font:400 .75rem 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--accent-hover)}.cmp tbody tr{transition:background .3s}.cmp tbody tr:hover{background:color-mix(in srgb,var(--surface-alt) 70%,transparent)}
+
+/* ===== Espaciado mejorado ===== */
+section{padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,5vw,4rem)}
+.hero{padding:clamp(3rem,7vw,5rem) clamp(1.25rem,5vw,4rem)}
+.wrap{position:relative;max-width:1100px}
+.num{position:absolute;top:-.5rem;right:0;float:none;margin:0;font-size:clamp(4rem,10vw,8rem);line-height:1;pointer-events:none}
+.wrap>*:not(.num){position:relative;z-index:1}
+.wrap>.tag{margin:0 0 .9rem}
+.wrap>h2{margin:0 0 1rem;padding-bottom:.4em}
+.wrap>h2+p{margin:0 0 2rem}
+.wrap>h3{margin:3rem 0 1rem}
+.wrap p{margin:0 0 1.1em}
+.wrap>p,.wrap .card>p{max-width:62ch}
+.wrap li{margin:.45rem 0}
+.wrap ul{padding-left:1.3rem;margin:0 0 1.2rem}
+.grid{gap:clamp(1.5rem,3.5vw,2.75rem)}
+.card{padding:1.5rem 1.6rem}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+.card h3{margin:0 0 .6rem}
+.note{padding:.9rem 1.2rem;margin:1.5rem 0}
+.wrap p>button,.wrap p>.btn,.wrap p>.seg{margin:.25rem .35rem .25rem 0}
+.chips{gap:.6rem;margin:1rem 0}
+.mono{margin:.8rem 0 .4rem;line-height:1.5}
+details{padding:1rem 0}
+details p{margin:.7rem 0 0}
+input[type=range]{margin:.8rem 0}
+.my button.q{padding:1.1rem 1.25rem}
+.opt{margin:.55rem 0;padding:.8rem 1.1rem}
+.stats div{padding:1.8rem 1.4rem}
+.pq{padding:clamp(3rem,7vw,5rem) clamp(1.25rem,5vw,4rem)}
+footer{padding:3rem clamp(1.25rem,5vw,4rem)}
+#sb{gap:1.1rem;padding-inline:1.1rem}
+.sbg{padding:1.1rem;gap:.85rem}
+#nl a{padding:.5rem .8rem}
+@media(max-width:600px){.num{display:none}.card{padding:1.2rem}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 <button id="sbt" aria-controls="sb" aria-expanded="false">☰ Menú</button><div id="sbs"></div>
 <aside id="sb" aria-label="Barra lateral">
-<div class="sbh"><a class="logo" href="#inicio">Ciclo y<br>salud menstrual</a><button id="sbx" class="chip" aria-label="Cerrar menú">✕</button></div>
+<div class="sbh"><a class="logo" href="#inicio">Ciclo y<br>salud menstrual</a><button id="sbx" class="chip" aria-label="Ocultar menú">✕ Ocultar</button></div>
 <div class="sbg"><label for="gq" class="mono">Buscar <kbd>Ctrl K</kbd></label><input type="search" id="gq" placeholder="Ej. progesterona, cólicos" autocomplete="off" aria-controls="gr"><div id="gc" class="chips" role="group" aria-label="Filtrar por categoría"></div><p id="gn" role="status" class="mono"></p><ul id="gr" style="list-style:none;padding:0;margin:0;max-height:32vh;overflow:auto"></ul></div>
 <div class="sbn" role="navigation" aria-label="Capítulos"><span class="mono">Capítulos</span><ul id="nl"><li><a href="#inicio">Inicio</a></li><li><a href="#cuerpo">Conoce tu cuerpo</a></li><li><a href="#ciclo">El ciclo menstrual</a></li><li><a href="#hormonas">Hormonas</a></li><li><a href="#salud">Salud menstrual</a></li><li><a href="#productos">Productos</a></li><li><a href="#mitos">Mitos y realidades</a></li><li><a href="#juega">Aprende y juega</a></li><li><a href="#calendario">Calendario</a></li><li><a href="#acudir">A quién acudir</a></li><li><a href="#biblioteca">Biblioteca</a></li><li><a href="#glosario">Glosario</a></li></ul></div>
 <div class="sbg"><span class="mono">Ajustes</span><span class="seg" id="theme" role="group" aria-label="Tema de color"><button data-v="light" aria-pressed="false">Claro</button><button data-v="dark" aria-pressed="false">Oscuro</button><button data-v="auto" aria-pressed="false">Auto</button></span><button id="calm" aria-pressed="false" class="chip">Reducir movimiento</button><button id="wbtn" class="chip">Ver bienvenida</button></div>
@@ -285,11 +327,22 @@ let tv=TH.get();document.querySelectorAll('#theme button').forEach(b=>b.setAttri
 $('#calm').onclick=e=>{const on=document.body.classList.toggle('calm');e.target.setAttribute('aria-pressed',on);store.set('calm',on?'1':'')};
 if(store.get('calm')){document.body.classList.add('calm');$('#calm').setAttribute('aria-pressed','true')}
 const sb=$('#sb'),sbt=$('#sbt'),sbs=$('#sbs');
-function sbo(o){sb.classList.toggle('open',o);sbs.classList.toggle('on',o);sbt.setAttribute('aria-expanded',o);if(o)$('#sbx').focus()}
+function sbo(o,init){
+  if(innerWidth>=1100){
+    document.body.classList.toggle('sbhide',!o);
+    store.set('sb',o?'':'0');
+    sbt.setAttribute('aria-expanded',o);
+    if(!init)(o?$('#sbx'):sbt).focus();
+    return;
+  }
+  sb.classList.toggle('open',o);sbs.classList.toggle('on',o);
+  sbt.setAttribute('aria-expanded',o);if(o)$('#sbx').focus();
+}
+if(innerWidth>=1100&&store.get('sb')==='0')sbo(false,true);
 sbt.onclick=()=>sbo(true);$('#sbx').onclick=()=>sbo(false);sbs.onclick=()=>sbo(false);
 sb.addEventListener('click',e=>{if(innerWidth<1100&&e.target.closest('#nl a,#gr a'))sbo(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sb.classList.contains('open')&&!wd.open)sbo(false);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sbo(true);$('#gq').focus()}});
-$('#wbtn').onclick=()=>{sbo(false);showW()};
+$('#wbtn').onclick=()=>{if(innerWidth<1100)sbo(false);showW()};
 /* modal */
 const wd=$('#welcome');
 function showW(){if(!wd.open)wd.showModal()}

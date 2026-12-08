@@ -1,869 +1,482 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="Acceso a contactos de emergencia.">
-<title>1909</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' fill='white' text-anchor='middle'%3E19%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ciclo y salud menstrual — Proyecto educativo</title>
+<meta name="claude:search" content="Plataforma web educativa sobre el ciclo y la salud menstrual para estudiantes de bachillerato. Incluye simulador interactivo del ciclo con curvas hormonales, diagrama anatómico, mitos y realidades, cuestionario y glosario. Diseño editorial en rosa y vino, con modo oscuro.">
+<meta name="description" content="Plataforma educativa para conocer, comprender y cuidar la salud menstrual.">
+<meta property="og:title" content="Ciclo y salud menstrual">
+<meta property="og:description" content="Simulador del ciclo, anatomía interactiva, mitos y realidades, cuestionario y glosario.">
+<meta name="theme-color" id="tc" content="#FFF8F3"><script>var TH={q:matchMedia('(prefers-color-scheme: dark)'),get:function(){try{return localStorage.getItem('th')||'light'}catch(e){return'light'}},apply:function(p){var d=p==='dark'||(p==='auto'&&TH.q.matches);document.documentElement.dataset.theme=d?'dark':'light';var m=document.getElementById('tc');if(m)m.content=d?'#171116':'#FFF8F3'}};TH.apply(TH.get());function segb(q,cb){var el=document.querySelector(q);el.querySelectorAll('button').forEach(function(b){b.onclick=function(){el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});cb(b.dataset.v)}})}</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23D96B88'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
 <style>
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueUltraLight_3.otf") format("opentype");
-        font-weight: 100;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueUltraLightItalic_2.otf") format("opentype");
-        font-weight: 100;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueThin_3.otf") format("opentype");
-        font-weight: 200;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueThinItalic_2.otf") format("opentype");
-        font-weight: 200;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueLight_4.otf") format("opentype");
-        font-weight: 300;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueLightItalic_2.otf") format("opentype");
-        font-weight: 300;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueRoman_C.otf") format("opentype");
-        font-weight: 400;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueItalic_5.ttf") format("truetype");
-        font-weight: 400;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueMedium_7.otf") format("opentype");
-        font-weight: 500;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueMediumItalic_2.otf") format("opentype");
-        font-weight: 500;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueBold_6.otf") format("opentype");
-        font-weight: 700;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueBoldItalic_2.otf") format("opentype");
-        font-weight: 700;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueHeavy_2.otf") format("opentype");
-        font-weight: 800;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueHeavyItalic_2.otf") format("opentype");
-        font-weight: 800;
-        font-style: italic;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueBlack_2.otf") format("opentype");
-        font-weight: 900;
-        font-style: normal;
-    }
-    @font-face {
-        font-family: "Helvetica Neue";
-        src: url("fonts/HelveticaNeueBlackItalic_2.otf") format("opentype");
-        font-weight: 900;
-        font-style: italic;
-    }
+:root{--bg:#FFF8F3;--surf:#fff;--pale:#F4DCE2;--soft:#E9B8C5;--acc:#D96B88;--act:#B94E70;--wine:#762D49;--deep:#451C32;--ink:#282328;--mut:#6b6166;--ring:#B94E70;color-scheme:light}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1219;--surf:#2a1b24;--pale:#3a2230;--soft:#7a3f58;--acc:#E88AA3;--act:#F0A0B6;--wine:#F4DCE2;--deep:#12090f;--ink:#f6ebee;--mut:#c2b0b8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1219;--surf:#2a1b24;--pale:#3a2230;--soft:#7a3f58;--acc:#E88AA3;--act:#F0A0B6;--wine:#F4DCE2;--deep:#12090f;--ink:#f6ebee;--mut:#c2b0b8;color-scheme:dark}
 
-    :root {
-        --bg: #050505;
-        --bg-raised: #131313;
-        --bg-core: #0a0a0a;
-        --line: rgba(255,255,255,0.10);
-        --line-strong: rgba(255,255,255,0.20);
-        --text: #ffffff;
-        --muted: #9a9a9a;
-        --muted-dim: #565656;
-        --accent: #ffffff;
-        --accent-dim: rgba(255,255,255,0.10);
-        --accent-line: rgba(255,255,255,0.30);
-        --ease: cubic-bezier(0.22, 1, 0.36, 1);
-        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+:root[data-theme="light"]{--bg:#FFF8F3;--surface:#fff;--surface-alt:#F4DCE2;--text:#282328;--text-secondary:#62565C;--text-muted:#6F6268;--heading:#762D49;--accent:#A8456A;--accent-hover:#8E3556;--border:#D9B8C2;--divider:#E8CFD6;--focus:#762D49;--success:#246B48;--warning:#8A5700;--danger:#A83248;--chart-grid:#E3CBD2;--chart-label:#62565C;--overlay:#451C32cc;--shadow:#451C3233;--on-accent:#fff;--deep:#451C32;--c1:#B94E70;--c2:#762D49;--c3:#8A5700;--c4:#1F6F8B;color-scheme:light}
+:root[data-theme="dark"]{--bg:#171116;--surface:#241923;--surface-alt:#33212D;--text:#F8EDF1;--text-secondary:#D5C0C9;--text-muted:#B9A3AE;--heading:#F2C3D2;--accent:#F19AB4;--accent-hover:#D97898;--border:#694252;--divider:#553747;--focus:#FFB9CE;--success:#8FE0B0;--warning:#FFD08A;--danger:#FF9CAA;--chart-grid:#553747;--chart-label:#D5C0C9;--overlay:#000000b3;--shadow:#0008;--on-accent:#171116;--deep:#0F080D;--c1:#F19AB4;--c2:#C9A0FF;--c3:#FFD08A;--c4:#7FD1E8;color-scheme:dark}
+:root:root{--surf:var(--surface);--pale:var(--surface-alt);--soft:var(--border);--acc:var(--accent);--act:var(--accent-hover);--wine:var(--heading);--ink:var(--text);--mut:var(--text-secondary);--ring:var(--focus)}
+.dark .card{color:var(--text)}.dark .card h3,.dark .card .tag{color:var(--heading)}.dark .note{color:var(--text)}.dark .mono{color:#E9B8C5}.dark .card .mono{color:var(--accent-hover)}
+.dark button{color:#F4DCE2;border-color:#F4DCE2}.dark .card button{color:var(--heading);border-color:var(--heading)}.dark .card .pri{background:var(--heading);color:var(--bg)}.dark .card .opt{color:var(--text);border-color:var(--text-muted)}
+.opt.ok,.dark .card .opt.ok{background:var(--success);color:var(--bg);border-color:var(--success)}.opt.no,.dark .card .opt.no{background:var(--danger);color:var(--bg);border-color:var(--danger)}.opt.ok::before{content:"✓ "}.opt.no::before{content:"✗ "}
+.dark input[type=range]{accent-color:#E9B8C5}
+input[type=search],select{font:inherit;padding:.7rem 1rem;border:2px solid var(--text-muted);border-radius:12px;background:var(--surface);color:var(--text);min-height:44px;max-width:100%}
+#chart text{fill:var(--chart-label)}.hs text{fill:var(--on-accent)}.hs:hover circle,.hs:focus circle,.hs.sel circle{fill:var(--heading)}
+:is(#inicio svg,#welcome svg,#anat) [fill="#762D49"]{fill:var(--heading)}:is(#inicio svg,#welcome svg,#anat) [stroke="#762D49"]{stroke:var(--heading)}
+:is(#inicio svg,#welcome svg,#anat) :is([fill="#E9B8C5"],[fill="#F4DCE2"]){fill:var(--surface-alt)}:is(#inicio svg,#welcome svg,#anat) [stroke="#E9B8C5"]{stroke:var(--border)}
+:is(#inicio svg,#welcome svg,#anat) [fill="#D96B88"]{fill:var(--accent)}:is(#inicio svg,#welcome svg,#anat) [fill="#B94E70"]{fill:var(--accent-hover)}:is(#inicio svg,#welcome svg,#anat) [fill="#FFF8F3"]{fill:var(--bg)}:is(#inicio svg,#welcome svg,#anat) [stroke="#451C32"]{stroke:var(--text)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal span{text-align:center;font-size:.75rem;color:#E9B8C5}
+.dark .cal button{background:var(--surface);color:var(--text);border:1px solid var(--text-muted);padding:.2rem;border-radius:10px;font-size:.8rem}
+.dark .cal .p0{background:var(--danger);color:var(--bg)}.dark .cal .p1{background:var(--surface-alt)}.dark .cal .p2{background:var(--warning);color:var(--bg)}.dark .cal .p3{border:2px dashed var(--accent)}.dark .cal button[aria-pressed=true]{outline:3px solid var(--text)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(1rem,.95rem + .25vw,1.12rem)/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.calm *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--wine);line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,9vw,7rem);letter-spacing:-.03em}h2{font-size:clamp(2rem,5vw,3.6rem)}h3{font-size:1.4rem}
+a{color:var(--act)}:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.mono,.tag{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--act)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;flex-wrap:wrap}
+nav .logo{font:700 1.05rem Fraunces,serif;color:var(--wine);text-decoration:none;margin-right:auto}
+nav ul{display:flex;gap:.1rem;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:.4rem .6rem;border-radius:99px;text-decoration:none;color:var(--ink);font-size:.85rem}
+nav ul a.on{background:var(--wine);color:var(--bg)}
+button,.btn{font:600 .95rem Inter,sans-serif;border:2px solid var(--wine);background:transparent;color:var(--wine);padding:.65rem 1.1rem;border-radius:99px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-block;transition:transform .2s,background .2s}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.pri{background:var(--wine);color:var(--bg)}
+#menu{display:none}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--acc);z-index:30}
+@media(max-width:1280px){#menu{display:inline-block}nav ul{display:none;width:100%;flex-direction:column}nav ul.open{display:flex}}
+section{padding:clamp(3rem,8vw,7rem) clamp(1rem,5vw,5rem)}
+.wrap{max-width:1150px;margin:auto}
+.dark{background:var(--deep);color:#f6ebee}.dark h2,.dark h3{color:#F4DCE2}.dark .tag{color:#E9B8C5}
+.pale{background:var(--pale)}
+.num{font:400 clamp(5rem,16vw,12rem)/.8 Fraunces,serif;color:var(--soft);opacity:.6;float:right;margin-left:1rem}
+.grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.hero{min-height:88vh;display:grid;align-items:center;position:relative;overflow:hidden}
+.hero svg{width:100%;max-width:460px;margin:auto;display:block}
+.spin{transform-origin:200px 200px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+.card{background:var(--surf);border:1px solid var(--soft);border-radius:18px;padding:1.2rem}
+.note{border-left:4px solid var(--acc);padding:.6rem 1rem;background:var(--surf);border-radius:0 12px 12px 0;font-size:.95rem}
+dialog{border:0;padding:0;border-radius:24px;max-width:min(560px,92vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#451C32cc;backdrop-filter:blur(5px)}dialog[open]{animation:pop .5s}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(20px)}}
+.mb{padding:2rem;position:relative}.mb h2{font-size:clamp(1.9rem,6vw,2.8rem)}.x{position:absolute;top:.6rem;right:.6rem;padding:0;width:44px;border-radius:50%}
+.hs{cursor:pointer}.hs circle{fill:var(--acc);stroke:#fff;stroke-width:3}.hs:hover circle,.hs:focus circle,.hs.sel circle{fill:var(--deep)}
+input[type=range]{width:100%;accent-color:var(--act)}
+input[type=search]{width:100%;padding:.8rem 1rem;border:2px solid var(--soft);border-radius:12px;background:var(--surf);color:var(--ink);font:inherit}
+.chip{padding:.3rem .8rem;min-height:36px;font-size:.85rem}.chip[aria-pressed=true]{background:var(--wine);color:var(--bg)}
+.my{perspective:800px}.my button.q{width:100%;text-align:left;border-radius:18px;border:1px solid var(--soft);background:var(--surf);color:var(--ink);padding:1rem;font-weight:400}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0;border-radius:12px;background:var(--surf);color:var(--ink)}
 
-    * { box-sizing: border-box; }
+details{border-bottom:1px solid var(--soft);padding:.8rem 0}summary{cursor:pointer;font-weight:600;color:var(--wine)}
+.bar{height:14px;background:var(--pale);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--act);transition:width .4s}
+footer{background:var(--deep);color:#e9d6dc;padding:3rem clamp(1rem,5vw,5rem)}footer a{color:#E9B8C5}
+svg text{font-family:Inter,sans-serif}
 
-    html { font-size: clamp(14px, 1.6vw, 17px); }
+section{padding:clamp(5rem,12vw,10rem) clamp(1.25rem,6vw,6rem)}
+.wrap>h2{padding-bottom:.35em;border-bottom:2px solid var(--divider);margin:.15em 0 .7em}.dark .wrap>h2{border-color:#ffffff40}
+.wrap>h2+p{font-size:clamp(1.15rem,1.05rem + .6vw,1.5rem);line-height:1.55;color:var(--text-secondary)}.dark .wrap>h2+p{color:#E9D6DC}
+.wrap>h3{margin-top:3rem}.grid{gap:clamp(2rem,5vw,4rem)}
+.num{color:transparent;-webkit-text-stroke:2px var(--border);opacity:1}.dark .num{-webkit-text-stroke-color:#ffffff4d}
+.tag::before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:.6rem}
+.card{transition:transform .35s,box-shadow .35s,opacity .9s}.card.rv.in:hover{transform:translateY(-4px);box-shadow:0 16px 36px var(--shadow)}
+button:active{transform:scale(.96)}
+.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+body.calm .rv{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.hero svg{animation:fl 9s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px)}}
+#chart{clip-path:inset(0 100% 0 0)}#chart.in,body.calm #chart{clip-path:inset(0)}#chart.rv{transition:opacity .9s,transform .9s,clip-path 1.8s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){#chart{clip-path:inset(0)}}
+nav ul a{padding:.4rem .5rem;font-size:.8rem}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--heading);border-radius:22px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:40px;padding:.3rem .8rem;font-size:.85rem}.seg button[aria-pressed=true]{background:var(--heading);color:var(--bg)}
+.dark .seg{border-color:#F4DCE2}.dark .seg button[aria-pressed=true],.dark .chip[aria-pressed=true]{background:#F4DCE2;color:#451C32}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}.chip{padding:.4rem .9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--divider);border-block:1px solid var(--divider)}.stats div{background:var(--bg);padding:2.2rem 1.4rem}.stats b{display:block;font:400 clamp(2.6rem,7vw,4.6rem)/1 Fraunces,serif;color:var(--heading)}.stats span{font-size:.9rem;color:var(--text-secondary)}
+.pq{margin:0;padding:clamp(4rem,9vw,8rem) clamp(1.25rem,6vw,6rem);font:400 clamp(1.8rem,5vw,3.8rem)/1.15 Fraunces,serif;color:var(--heading);max-width:24em}.pq::before{content:"";display:block;width:64px;height:4px;background:var(--accent);margin-bottom:1.5rem}
+.vid{display:block;text-decoration:none;color:var(--text)}.vid h3{margin:.6rem 0}
+.pc h4{margin:1.2rem 0 .2rem;font:400 .75rem 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-hover)}.pc p{margin:0}
 
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation-duration: 0.001ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.001ms !important;
-        }
-    }
-
-    body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
-        font-weight: 400;
-        min-height: 100dvh;
-        position: relative;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-    }
-
-    main {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-height: 100dvh;
-        padding: clamp(24px, 6vh, 64px) clamp(18px, 5vw, 40px);
-    }
-
-    .wrap { width: 100%; max-width: 460px; margin: auto; }
-
-    /* -------- LOGIN -------- */
-    #login {
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        animation: fade-up 900ms var(--ease) both;
-    }
-
-    @keyframes fade-up {
-        from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
-        to   { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-
-    h1.wordmark {
-        font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
-        font-size: 0.6rem;
-        font-weight: 400;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--text);
-        margin: 0;
-        line-height: 1;
-        width: auto;
-        max-width: none;
-        white-space: nowrap;
-        overflow: visible;
-    }
-
-    .field {
-        margin-top: clamp(34px, 6vh, 48px);
-        width: 100%;
-        max-width: 280px;
-        cursor: default;
-    }
-    .field label {
-        display: block;
-        font-size: 0.6rem;
-        font-weight: 500;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--muted-dim);
-        margin-bottom: 10px;
-        text-align: left;
-    }
-
-    .input-shell {
-        background: var(--bg-raised);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 4px;
-        transition: border-color 320ms var(--ease), box-shadow 320ms var(--ease);
-    }
-    .input-shell:focus-within {
-        border-color: var(--accent-line);
-        box-shadow: 0 0 0 4px var(--accent-dim);
-    }
-
-    input#pass {
-        width: 100%;
-        background: var(--bg-core);
-        border: none;
-        border-radius: 12px;
-        padding: 15px 16px;
-        font-size: 1.15rem;
-        color: var(--text);
-        text-align: center;
-        letter-spacing: 0.5em;
-        font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-    }
-    input#pass:focus { outline: none; }
-    input#pass::placeholder {
-        color: var(--muted-dim);
-        letter-spacing: normal;
-        font-size: 0.85rem;
-    }
-
-    .error-msg {
-        color: var(--text);
-        font-size: 0.68rem;
-        letter-spacing: 0.08em;
-        margin-top: 12px;
-        min-height: 1em;
-        opacity: 0;
-    }
-    .error-msg.show { animation: shake-in 480ms var(--ease); opacity: 1; }
-    @keyframes shake-in {
-        0%   { transform: translateX(0); opacity: 0; }
-        20%  { transform: translateX(-6px); opacity: 1; }
-        40%  { transform: translateX(5px); }
-        60%  { transform: translateX(-4px); }
-        80%  { transform: translateX(2px); }
-        100% { transform: translateX(0); }
-    }
-
-    button.enter {
-        margin-top: clamp(18px, 3vh, 26px);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px 34px;
-        background: var(--text);
-        border: 1px solid var(--text);
-        border-radius: 999px;
-        color: var(--bg);
-        font-size: 0.78rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        font-family: inherit;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform 200ms var(--ease-spring), opacity 300ms var(--ease);
-    }
-    button.enter:hover { opacity: 0.85; }
-    button.enter:active { transform: scale(0.97); }
-
-    /* -------- NUMEROS -------- */
-    #numeros {
-        display: none;
-        width: 100%;
-        cursor: pointer;
-        animation: fade-up 700ms var(--ease) both;
-    }
-
-    .screen-out {
-        animation: screen-fade-out 320ms var(--ease) forwards !important;
-        pointer-events: none;
-    }
-    @keyframes screen-fade-out {
-        from { opacity: 1; transform: translateY(0); filter: blur(0); }
-        to   { opacity: 0; transform: translateY(-14px); filter: blur(4px); }
-    }
-
-    .top {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        margin-bottom: clamp(18px, 4vh, 30px);
-        cursor: default;
-    }
-    .top .back {
-        font-size: 0.6rem;
-        font-weight: 300;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--muted-dim);
-    }
-
-    h2.title {
-        font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
-        font-size: 2.1rem;
-        font-weight: 800;
-        letter-spacing: -0.01em;
-        margin: 0 0 6px;
-        cursor: default;
-    }
-    p.desc {
-        color: var(--muted);
-        font-size: 0.78rem;
-        font-weight: 300;
-        margin: 0 0 clamp(20px, 4vh, 34px);
-        cursor: default;
-        line-height: 1.6;
-    }
-
-    .lista { display: flex; flex-direction: column; gap: 8px; cursor: default; }
-
-    .contacto {
-        --d: 0ms;
-        opacity: 0;
-        animation: item-in 620ms var(--ease) both;
-        animation-delay: var(--d);
-        background: var(--bg-raised);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 4px;
-        transition: border-color 260ms var(--ease);
-    }
-    .contacto:hover { border-color: var(--line-strong); }
-
-    @keyframes item-in {
-        from { opacity: 0; transform: translateY(14px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .contacto .inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        background: var(--bg-core);
-        border-radius: 12px;
-        padding: 13px 14px;
-        cursor: pointer;
-        transition: background 260ms var(--ease), transform 160ms var(--ease-spring);
-    }
-    .contacto .inner:active { transform: scale(0.985); }
-    .contacto .inner:hover { background: #ffffff; }
-
-    .who { display: flex; flex-direction: column; gap: 3px; text-align: left; min-width: 0; }
-    .who strong {
-        font-size: 0.86rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        transition: color 260ms var(--ease);
-    }
-    .who span {
-        font-size: 0.72rem;
-        color: var(--muted);
-        font-variant-numeric: tabular-nums;
-        letter-spacing: 0.02em;
-        transition: color 260ms var(--ease);
-    }
-    .contacto .inner:hover .who strong { color: #000000; }
-    .contacto .inner:hover .who span { color: #000000; }
-
-    .call-btn {
-        flex-shrink: 0;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--accent-dim);
-        display: grid;
-        place-items: center;
-        transition: background 260ms var(--ease), transform 300ms var(--ease-spring);
-    }
-    .contacto .inner:hover .call-btn { background: #000000; transform: rotate(8deg) scale(1.05); }
-    .call-btn svg { stroke: var(--text); transition: stroke 260ms var(--ease); }
-    .contacto .inner:hover .call-btn svg { stroke: #ffffff; }
-
-    .extra {
-        margin-top: clamp(28px, 5vh, 42px);
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        cursor: default;
-    }
-
-    .pill-link {
-        width: 100%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        padding: 13px 18px;
-        background: var(--bg-raised);
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--text);
-        text-decoration: none;
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        transition: border-color 280ms var(--ease), background 280ms var(--ease), transform 220ms var(--ease-spring);
-        white-space: nowrap;
-    }
-    .pill-link:hover {
-        border-color: var(--line-strong);
-        background: var(--bg-core);
-        transform: translateY(-1px);
-    }
-    .pill-link:active { transform: scale(0.97); }
-    .pill-link svg { stroke: var(--muted); transition: stroke 280ms var(--ease); flex-shrink: 0; }
-    .pill-link:hover svg { stroke: var(--text); }
-
-    .pill-link.priority {
-        padding: 20px 18px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        background: var(--text);
-        color: var(--bg);
-        border-color: var(--text);
-    }
-    .pill-link.priority svg { stroke: var(--bg); }
-    .pill-link.priority:hover {
-        background: var(--text);
-        opacity: 0.85;
-        border-color: var(--text);
-    }
-    .pill-link.priority:hover svg { stroke: var(--bg); }
-
-    footer.note {
-        margin-top: clamp(30px, 5vh, 46px);
-        text-align: center;
-        font-size: 0.6rem;
-        font-weight: 300;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--muted-dim);
-        cursor: default;
-    }
-
-    @media (max-width: 420px) {
-        .pill-link { width: 100%; }
-    }
-
-    /* -------- MODAL DE BIENVENIDA -------- */
-    .modal-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 50;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        background: rgba(0,0,0,0.72);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 320ms var(--ease);
-    }
-    .modal-overlay.show {
-        opacity: 1;
-        pointer-events: auto;
-        animation: modal-overlay-in 380ms var(--ease) both;
-    }
-    @keyframes modal-overlay-in {
-        from { opacity: 0; }
-        to   { opacity: 1; }
-    }
-
-    .modal-card {
-        width: 100%;
-        max-width: 380px;
-        background: var(--bg-raised);
-        border: 1px solid var(--line-strong);
-        border-radius: 20px;
-        padding: 28px 26px;
-        text-align: left;
-        transform: translateY(14px) scale(0.97);
-        opacity: 0;
-        transition: transform 380ms var(--ease-spring), opacity 320ms var(--ease);
-    }
-
-    .modal-overlay.show .modal-card {
-        animation: modal-card-in 620ms var(--ease-spring) both;
-        animation-delay: 90ms;
-    }
-    @keyframes modal-card-in {
-        0%   { opacity: 0; transform: translateY(28px) scale(0.92); filter: blur(8px); }
-        60%  { opacity: 1; filter: blur(0); }
-        100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    }
-
-    .modal-eyebrow {
-        font-size: 0.6rem;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        text-transform: none;
-        color: var(--muted-dim);
-        margin: 0 0 14px;
-    }
-
-    .modal-card h3 {
-        font-size: 1.15rem;
-        font-weight: 800;
-        letter-spacing: -0.01em;
-        margin: 0 0 14px;
-    }
-
-    .modal-card p {
-        font-size: 0.82rem;
-        font-weight: 300;
-        line-height: 1.65;
-        color: var(--muted);
-        margin: 0 0 14px;
-    }
-
-    .modal-card p:last-of-type { margin-bottom: 22px; }
-
-    .modal-card button {
-        width: 100%;
-        padding: 14px;
-        background: var(--text);
-        border: 1px solid var(--text);
-        border-radius: 999px;
-        color: var(--bg);
-        font-family: inherit;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: opacity 300ms var(--ease), transform 200ms var(--ease-spring);
-    }
-    .modal-card button:hover { opacity: 0.85; }
-    .modal-card button:active { transform: scale(0.97); }
+@media(min-width:1100px){body{padding-left:300px}#sb{transform:none!important;visibility:visible!important}#sbt,#sbx,#sbs{display:none}}
+#sb{position:fixed;inset:0 auto 0 0;width:min(88vw,300px);z-index:40;display:flex;flex-direction:column;gap:1.3rem;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 1rem 1.5rem;overflow-y:auto;background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-right:1px solid var(--border);transform:translateX(-104%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+#sb.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sbh{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}.sb .logo,#sb .logo{font:700 1.3rem/1.05 Fraunces,serif;color:var(--heading);text-decoration:none}
+.sbg{display:grid;gap:.7rem;padding:1rem;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+#sb kbd{font:inherit;font-size:.68rem;border:1px solid var(--text-muted);border-radius:6px;padding:0 .35rem;margin-left:.3rem}
+#sb .mono{color:var(--accent-hover)}#sb #gr a{font-size:.85rem}
+#nl{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:2px;counter-reset:n}
+#nl a{display:flex;gap:.7rem;align-items:baseline;padding:.55rem .8rem;border-radius:12px;text-decoration:none;color:var(--text);font-size:.92rem;transition:background .3s,transform .3s,color .3s}
+#nl a::before{counter-increment:n;content:counter(n,decimal-leading-zero);font:.7rem 'IBM Plex Mono',monospace;opacity:.7}
+#nl a:hover{transform:translateX(5px);background:color-mix(in srgb,var(--surface-alt) 80%,transparent)}#nl a.on{background:var(--heading);color:var(--bg)}
+#sbt{position:fixed;top:calc(.7rem + env(safe-area-inset-top,0px));left:.7rem;z-index:41;background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:.5rem 1rem;transition:opacity .3s}
+#sbt[aria-expanded=true]{opacity:0;pointer-events:none}
+#sbs{position:fixed;inset:0;z-index:39;background:var(--overlay);opacity:0;pointer-events:none;transition:opacity .4s}#sbs.on{opacity:1;pointer-events:auto}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 40vmax at 85% 10%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),radial-gradient(36vmax 36vmax at 8% 78%,color-mix(in srgb,var(--surface-alt) 95%,transparent),transparent 62%);animation:dr 26s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate3d(3%,-4%,0) scale(1.08)}}body.calm::before{animation:none}@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.pale{background:color-mix(in srgb,var(--surface-alt) 60%,transparent)}
+.card{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.num{animation:nf 9s ease-in-out infinite alternate}@keyframes nf{to{transform:translateY(14px)}}
+#pi.sw{animation:sw .55s cubic-bezier(.2,.7,.2,1)}@keyframes sw{from{opacity:0;transform:scale(.88) rotate(-3deg)}}
+#pi .hs circle{stroke-width:1.5}#pi .hs.sel circle{animation:pl 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{50%{transform:scale(1.4)}}
+.tw{overflow-x:auto;margin-top:1.5rem}.cmp{width:100%;border-collapse:collapse;min-width:600px}.cmp th,.cmp td{padding:.9rem 1rem;border-bottom:1px solid var(--divider);text-align:left;font-size:.95rem;vertical-align:top}.cmp thead th{font:400 .75rem 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--accent-hover)}.cmp tbody tr{transition:background .3s}.cmp tbody tr:hover{background:color-mix(in srgb,var(--surface-alt) 70%,transparent)}
 </style>
 </head>
 <body>
+<div id="prog"></div>
+<button id="sbt" aria-controls="sb" aria-expanded="false">☰ Menú</button><div id="sbs"></div>
+<aside id="sb" aria-label="Barra lateral">
+<div class="sbh"><a class="logo" href="#inicio">Ciclo y<br>salud menstrual</a><button id="sbx" class="chip" aria-label="Cerrar menú">✕</button></div>
+<div class="sbg"><label for="gq" class="mono">Buscar <kbd>Ctrl K</kbd></label><input type="search" id="gq" placeholder="Ej. progesterona, cólicos" autocomplete="off" aria-controls="gr"><div id="gc" class="chips" role="group" aria-label="Filtrar por categoría"></div><p id="gn" role="status" class="mono"></p><ul id="gr" style="list-style:none;padding:0;margin:0;max-height:32vh;overflow:auto"></ul></div>
+<div class="sbn" role="navigation" aria-label="Capítulos"><span class="mono">Capítulos</span><ul id="nl"><li><a href="#inicio">Inicio</a></li><li><a href="#cuerpo">Conoce tu cuerpo</a></li><li><a href="#ciclo">El ciclo menstrual</a></li><li><a href="#hormonas">Hormonas</a></li><li><a href="#salud">Salud menstrual</a></li><li><a href="#productos">Productos</a></li><li><a href="#mitos">Mitos y realidades</a></li><li><a href="#juega">Aprende y juega</a></li><li><a href="#calendario">Calendario</a></li><li><a href="#acudir">A quién acudir</a></li><li><a href="#biblioteca">Biblioteca</a></li><li><a href="#glosario">Glosario</a></li></ul></div>
+<div class="sbg"><span class="mono">Ajustes</span><span class="seg" id="theme" role="group" aria-label="Tema de color"><button data-v="light" aria-pressed="false">Claro</button><button data-v="dark" aria-pressed="false">Oscuro</button><button data-v="auto" aria-pressed="false">Auto</button></span><button id="calm" aria-pressed="false" class="chip">Reducir movimiento</button><button id="wbtn" class="chip">Ver bienvenida</button></div>
+</aside>
 
-<main onclick="handleBackgroundClick()">
-    <div class="wrap">
+<dialog id="welcome" aria-labelledby="wt">
+<div class="mb">
+<button class="x" id="wx" aria-label="Cerrar bienvenida">✕</button>
+<svg viewBox="0 0 400 110" width="100%" role="img" aria-label="Cuatro círculos que representan las fases del ciclo menstrual"><circle cx="70" cy="55" r="34" fill="#762D49"/><circle cx="157" cy="55" r="34" fill="#E9B8C5"/><circle cx="243" cy="55" r="34" fill="#D96B88"/><circle cx="330" cy="55" r="34" fill="#B94E70"/><circle cx="243" cy="55" r="9" fill="#FFF8F3"/></svg>
+<p class="tag">Proyecto educativo</p>
+<h2 id="wt">Ciclo y salud menstrual</h2>
+<p>Una plataforma para conocer, comprender y cuidar la salud menstrual.</p>
+<p><strong contenteditable="true" spellcheck="false">David H. G.</strong></p>
+<p><button class="pri" id="wgo">Explorar contenido</button> <button id="wabout">Conocer el proyecto</button></p>
+<p id="about" hidden class="note">Proyecto educativo para estudiantes de bachillerato. No recopila datos personales ni los envía a servidores: solo guarda en tu navegador tu preferencia de tema y de movimiento.</p>
+</div>
+</dialog>
 
-        <!-- PANTALLA DE CONTRASEÑA -->
-        <div id="login" onclick="window.location.href='https://www.instagram.com/dhg1909'">
+<header id="inicio" class="hero"><div class="wrap grid" style="align-items:center">
+<div class="rv"><p class="tag">Divulgación científica · Bachillerato</p>
+<h1>Ciclo y salud menstrual</h1>
+<p style="max-width:34em">Comprender tu cuerpo es el primer paso para conocer tu salud. Explora cómo funciona el ciclo menstrual, qué cambios ocurren en tu organismo y cómo cuidar tu bienestar en cada etapa.</p>
+<p><a class="btn pri" href="#ciclo">Explorar el ciclo</a> <a class="btn" href="#cuerpo">Conocer la anatomía</a> <button id="reopen">Bienvenida</button></p></div>
+<svg viewBox="0 0 400 400" role="img" aria-label="Ilustración del ciclo: anillo con cuatro fases y un ovocito al centro"><g class="spin"><circle cx="200" cy="200" r="170" fill="none" stroke="#E9B8C5" stroke-width="2" stroke-dasharray="3 9"/><circle cx="200" cy="30" r="14" fill="#762D49"/><circle cx="370" cy="200" r="14" fill="#E9B8C5"/><circle cx="200" cy="370" r="14" fill="#D96B88"/><circle cx="30" cy="200" r="14" fill="#B94E70"/></g><circle cx="200" cy="200" r="110" fill="#F4DCE2"/><circle cx="200" cy="200" r="70" fill="#D96B88"/><circle cx="200" cy="200" r="28" fill="#FFF8F3"/><circle cx="200" cy="200" r="10" fill="#762D49"/></svg>
+</div></header>
 
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Capa_5" data-name="Capa 5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.2 25.51">
-  <defs>
-    <style>
-      .cls-1 {
-        fill: #fff;
-      }
+<div class="stats" aria-label="Datos clave"><div><b data-n="4">4</b><span>fases del ciclo</span></div><div><b data-n="5">5</b><span>hormonas clave: GnRH, FSH, LH, estrógenos y progesterona</span></div><div><b>2–7</b><span>días de sangrado: lo más frecuente</span></div><div><b>21–45</b><span>días: rango habitual del ciclo en adolescentes</span></div></div>
+<blockquote class="pq">Tu ciclo no es solo la menstruación: es el ritmo de todo un sistema que se comunica.</blockquote>
+<section id="cuerpo" class="pale"><div class="wrap">
+<span class="num" aria-hidden="true">01</span><p class="tag">Unidades 1 y 2</p><h2>Conoce tu cuerpo</h2>
+<p style="max-width:42em"><strong>La menstruación</strong> es el sangrado periódico por el desprendimiento del endometrio. <strong>El ciclo menstrual</strong> es todo el proceso hormonal que lo prepara y lo repite: va del primer día de un sangrado al día anterior al siguiente. La menstruación es solo una parte visible del ciclo, y su duración varía entre personas. Aprender esto ayuda a reconocer lo habitual y lo que conviene consultar.</p>
+<div class="grid" style="margin-top:2rem">
+<svg id="anat" viewBox="0 0 400 420" role="group" aria-label="Diagrama del sistema reproductor interno. Selecciona un punto para ver su información" style="width:100%;max-width:440px;margin:auto">
+<path d="M200 60 C150 60 140 150 160 230 L240 230 C260 150 250 60 200 60Z" fill="#E9B8C5" stroke="#762D49" stroke-width="3"/>
+<path d="M180 120 Q200 100 220 120 L215 190 Q200 200 185 190Z" fill="#D96B88" opacity=".6"/>
+<path d="M168 90 Q110 70 70 110" fill="none" stroke="#762D49" stroke-width="9" stroke-linecap="round"/>
+<path d="M232 90 Q290 70 330 110" fill="none" stroke="#762D49" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="62" cy="128" rx="30" ry="20" fill="#B94E70" stroke="#451C32" stroke-width="3"/>
+<ellipse cx="338" cy="128" rx="30" ry="20" fill="#B94E70" stroke="#451C32" stroke-width="3"/>
+<rect x="182" y="230" width="36" height="28" rx="10" fill="#762D49"/>
+<path d="M178 258 L222 258 L228 400 L172 400Z" fill="#F4DCE2" stroke="#762D49" stroke-width="3"/>
+<g id="hsg"></g></svg>
+<div class="card" aria-live="polite" id="ainfo"><p class="tag">Estructura</p><h3>Selecciona un punto</h3><p>Toca un círculo del diagrama o usa el teclado (Tab y Enter) para conocer su función y su relación con el ciclo.</p></div>
+</div>
+<p class="note" style="margin-top:1.5rem"><strong>Vulva y vagina no son lo mismo.</strong> La vulva es la parte externa (monte del pubis, labios mayores y menores, clítoris, orificios uretral y vaginal); la vagina es el canal interno que conecta con el cuello uterino.</p>
+</div></section>
 
-      .cls-2 {
-        fill: #050505;
-      }
-    </style>
-  </defs>
-  <rect class="cls-2" width="82.2" height="25.51"/>
-  <g>
-    <rect class="cls-1" y="5.67" width="25.51" height="14.17"/>
-    <rect class="cls-1" x="5.67" width="19.84" height="25.51"/>
-    <circle class="cls-1" cx="5.67" cy="19.84" r="5.67"/>
-    <circle class="cls-1" cx="5.67" cy="5.67" r="5.67"/>
-    <g>
-      <rect class="cls-2" x="19.84" y="14.88" width="2.83" height="4.25"/>
-      <rect class="cls-2" x="20.55" y="14.17" width="2.13" height="5.67"/>
-      <circle class="cls-2" cx="20.55" cy="19.13" r=".71"/>
-      <circle class="cls-2" cx="20.55" cy="14.88" r=".71"/>
-    </g>
-  </g>
-  <g>
-    <rect class="cls-1" x="28.35" y="13.46" width="25.51" height="7.09"/>
-    <g>
-      <rect class="cls-1" x="42.52" y="1.42" width="11.34" height="22.68" transform="translate(96.38 25.51) rotate(180)"/>
-      <rect class="cls-1" x="43.94" y="0" width="9.92" height="25.51" transform="translate(97.8 25.51) rotate(180)"/>
-      <circle class="cls-1" cx="43.94" cy="24.09" r="1.42"/>
-      <circle class="cls-1" cx="43.94" cy="1.42" r="1.42"/>
-    </g>
-    <g>
-      <rect class="cls-1" x="28.35" y="1.42" width="11.34" height="22.68"/>
-      <rect class="cls-1" x="28.35" width="9.92" height="25.51"/>
-      <circle class="cls-1" cx="38.27" cy="24.09" r="1.42"/>
-      <circle class="cls-1" cx="38.27" cy="1.42" r="1.42"/>
-    </g>
-    <g>
-      <rect class="cls-2" x="40.39" y="19.84" width="1.42" height="1.42"/>
-      <rect class="cls-2" x="39.69" y="20.55" width="2.83" height="4.96"/>
-      <g>
-        <circle class="cls-2" cx="40.39" cy="20.55" r=".71"/>
-        <circle class="cls-2" cx="41.81" cy="20.55" r=".71"/>
-      </g>
-    </g>
-    <g>
-      <rect class="cls-2" x="40.39" y="12.76" width="1.42" height="1.42"/>
-      <rect class="cls-2" x="39.69" width="2.83" height="13.46"/>
-      <g>
-        <circle class="cls-2" cx="40.39" cy="13.46" r=".71"/>
-        <circle class="cls-2" cx="41.81" cy="13.46" r=".71"/>
-      </g>
-    </g>
-  </g>
-  <g>
-    <circle class="cls-1" cx="76.54" cy="19.84" r="5.67"/>
-    <circle class="cls-2" cx="74.41" cy="20.55" r="2.13"/>
-    <rect class="cls-1" x="56.69" width="9.92" height="25.51"/>
-    <rect class="cls-2" x="66.61" y="11.34" width="7.8" height="11.34"/>
-    <rect class="cls-2" x="62.36" y="15.59" width="8.5" height="2.83"/>
-    <circle class="cls-2" cx="66.61" cy="18.43" r="4.25"/>
-    <circle class="cls-2" cx="66.61" cy="15.59" r="4.25"/>
-    <circle class="cls-1" cx="66.61" cy="18.43" r="1.42"/>
-    <rect class="cls-1" x="65.2" y="15.59" width="17.01" height="2.83"/>
-    <rect class="cls-1" x="66.61" y="15.59" width="15.59" height="4.25"/>
-    <rect class="cls-1" x="56.69" y="22.68" width="19.84" height="2.83"/>
-    <rect class="cls-1" x="66.61" y="14.17" width="14.17" height="5.67"/>
-    <circle class="cls-1" cx="80.79" cy="15.59" r="1.42"/>
-    <circle class="cls-1" cx="66.61" cy="15.59" r="1.42"/>
-    <circle class="cls-1" cx="80.79" cy="9.92" r="1.42"/>
-    <circle class="cls-1" cx="76.54" cy="5.67" r="5.67"/>
-    <rect class="cls-1" x="56.69" width="19.84" height="11.34"/>
-    <rect class="cls-1" x="56.69" y="8.5" width="24.09" height="2.83"/>
-    <rect class="cls-1" x="56.69" y="5.67" width="25.51" height="4.25"/>
-    <rect class="cls-1" x="75.83" y="14.17" width="4.96" height="6.38"/>
-    <circle class="cls-2" cx="75.83" cy="20.55" r=".71"/>
-  </g>
-</svg>
-            <div class="field" onclick="event.stopPropagation()">
-                <label for="pass"style="text-align: center;">1909</label>
-                <div class="input-shell">
-                    <input type="text" id="pass" placeholder="*  *  *  *  *  *  *  *  *  *  *  *" oninput="maskInput(event)" autocomplete="off" inputmode="numeric" maxlength="12" aria-describedby="err">
-                </div>
-                <p class="error-msg" id="err">Código no válido</p>
-            </div>
+<section id="ciclo" class="dark"><div class="wrap">
+<span class="num" aria-hidden="true">02</span><p class="tag">Unidad 3 · Simulador</p><h2>El ciclo menstrual</h2>
+<p style="max-width:42em">Cuatro fases relacionadas entre sí: <strong>menstrual</strong> (desprendimiento del endometrio), <strong>folicular</strong> (crecen los folículos y el endometrio se recupera), <strong>ovulación</strong> (se libera un ovocito, tras el pico de LH) y <strong>lútea</strong> (el cuerpo lúteo produce progesterona; si no hay fecundación, degenera y comienza un nuevo ciclo). Sus duraciones no son iguales en todas las personas.</p>
+<div class="grid" style="margin-top:2rem">
+<div><svg id="ring" viewBox="0 0 240 240" role="img" aria-label="Anillo del ciclo con cuatro fases" style="width:100%;max-width:340px;display:block;margin:auto"></svg>
+<p>Ciclo hipotético: <span class="seg" id="len" role="group" aria-label="Duración del ciclo hipotético"><button data-v="26" aria-pressed="false">26 días</button><button data-v="28" aria-pressed="true">28 días</button><button data-v="32" aria-pressed="false">32 días</button></span></p><label for="day" style="display:block;margin-top:1rem">Día del ciclo: <output id="dv" class="mono">1</output></label>
+<input id="day" type="range" min="1" max="28" value="1">
+<p><button id="prev">← Día anterior</button> <button id="next">Día siguiente →</button> <button id="play" aria-pressed="false">▶ Reproducir</button> <button id="rs">Reiniciar</button></p><p><span id="pb"></span></p><p class="mono">El ciclo se cuenta desde el primer día de sangrado hasta el día anterior al siguiente sangrado.</p></div>
+<div><div class="card" aria-live="polite"><p class="tag" id="ph">Fase</p><h3 id="pt"></h3><p id="px"></p><p id="cmp" class="mono"></p>
+<p class="mono">Vista uterina (esquema)</p><svg id="eb2" viewBox="0 0 300 100" role="img" aria-label="Esquema del endometrio" style="width:100%"></svg><p class="mono">Vista ovárica (esquema)</p>
+<svg id="fol" viewBox="0 0 300 70" role="img" aria-label="Folículo y ovocito" style="width:100%"></svg></div></div></div>
+<svg id="chart" viewBox="0 0 560 250" role="img" aria-label="Curvas aproximadas de estrógenos, progesterona, FSH y LH durante 28 días" style="width:100%;margin-top:1.5rem;background:var(--surf);border-radius:16px"></svg>
+<p class="note" style="margin-top:1rem">Esta simulación es educativa. Los ciclos reales presentan variaciones y no siguen necesariamente un patrón de 28 días. Las curvas son tendencias aproximadas, no valores clínicos.</p>
+</div></section>
 
-            <div onclick="event.stopPropagation()">
-                <button class="enter" onclick="acceder()">Entrar</button>
-            </div>
-        </div>
+<section id="hormonas"><div class="wrap">
+<span class="num" aria-hidden="true">03</span><p class="tag">Unidad 4</p><h2>Hormonas y regulación</h2>
+<p style="max-width:42em">El hipotálamo libera GnRH; la hipófisis responde con FSH y LH; los ovarios producen estrógenos y progesterona, que a su vez regulan al hipotálamo y la hipófisis mediante retroalimentación negativa (la mayor parte del ciclo) y positiva (el aumento sostenido de estrógenos que desencadena el pico de LH).</p>
+<div class="grid" id="hg" style="margin-top:1.5rem"></div>
+</div></section>
 
-        <!-- PANTALLA DE NÚMEROS -->
-        <div id="numeros" onclick="regresar()">
+<section id="salud" class="pale"><div class="wrap">
+<span class="num" aria-hidden="true">04</span><p class="tag">Unidades 5 a 8</p><h2>Salud menstrual</h2>
+<div class="grid">
+<div><h3>Cambios físicos y emocionales</h3><p>Pueden aparecer cólicos, sensibilidad mamaria, distensión abdominal, cambios de apetito, fatiga, dolor de cabeza, cambios de ánimo, acné, alteraciones del sueño y cambios en el flujo. No todas las personas los experimentan igual ni todos se deben solo a las hormonas. El síndrome premenstrual es un conjunto de síntomas antes de la menstruación; otros problemas requieren valoración médica.</p>
+<h3>Productos menstruales</h3><p><strong>Toallas:</strong> se cambian con frecuencia; sencillas, sin uso interno. <strong>Tampones:</strong> internos, cambio frecuente según indicación del empaque. <strong>Copa:</strong> reutilizable, se vacía y se esteriliza según el fabricante. <strong>Ropa interior menstrual:</strong> lavable, requiere lavado adecuado. <strong>Protectores diarios:</strong> para flujo ligero, no para sangrado abundante. Elige según comodidad y acceso, no por marca.</p></div>
+<div><h3>¿Cuándo debo consultar a un profesional de salud?</h3>
+<ul><li>Dolor que impide estudiar, trabajar o hacer tu vida diaria.</li><li>Sangrado muy abundante o que dura mucho más de lo habitual.</li><li>Ciclos que cambian mucho o ausencia de menstruación sin explicación.</li><li>Fiebre, mal olor o flujo muy distinto del habitual.</li></ul>
+<p class="note"><strong>Atención urgente:</strong> dolor intenso repentino, desmayo o sangrado con debilidad importante. Acude a urgencias o llama al 911.</p>
+<p>Condiciones como dismenorrea, endometriosis, síndrome de ovario poliquístico, amenorrea o miomas se diagnostican con valoración médica; este sitio no diagnostica.</p>
+<h3>Bienestar</h3><p>Alimentación variada con fuentes de hierro, buena hidratación, actividad física regular, sueño suficiente y manejo del estrés ayudan al bienestar general. Ningún alimento o suplemento «regula las hormonas», y las dietas restrictivas no son tratamiento menstrual.</p></div>
+</div>
+<h3 style="margin-top:2rem">Preguntas frecuentes</h3>
+<div id="faq"></div>
+</div></section>
 
-            <div class="top">
-                <span class="back">Tocar para salir</span>
-            </div>
+<section id="productos"><div class="wrap"><span class="num" aria-hidden="true">05</span><p class="tag">Comparador</p><h2>Productos menstruales</h2>
+<p>Elige un producto para ver cómo funciona. No existe una opción mejor para todas las personas: depende del flujo, la comodidad, el acceso y las indicaciones del fabricante.</p>
+<div id="pk" class="chips" role="group" aria-label="Producto menstrual"></div>
+<div class="grid" style="margin-top:2.5rem"><svg id="pi" viewBox="0 0 120 80" role="img" aria-label="Ilustración del producto" style="width:100%;max-width:380px;margin:auto"></svg><div class="card" id="pp" aria-live="polite"></div></div>
+<div class="grid" style="margin-top:3rem"><div class="card" id="pty"></div><div class="card" id="ppt"></div></div>
+<h3>Comparación rápida</h3><div class="tw"><table class="cmp"><caption class="mono" style="text-align:left;padding:.5rem 0">Datos generales; revisa siempre las instrucciones del fabricante</caption><thead><tr><th scope="col">Producto</th><th scope="col">¿Se inserta?</th><th scope="col">¿Reutilizable?</th><th scope="col">A considerar</th></tr></thead><tbody>
+<tr><th scope="row">Toalla sanitaria</th><td>No</td><td>Desechable (existen de tela lavable)</td><td>Fácil de usar; elige la absorbencia según tu flujo.</td></tr>
+<tr><th scope="row">Tampón</th><td>Sí</td><td>No</td><td>Usa la absorbencia mínima necesaria y respeta el tiempo indicado en el empaque.</td></tr>
+<tr><th scope="row">Copa menstrual</th><td>Sí</td><td>Sí</td><td>Requiere aprender a colocarla; limpieza según el fabricante.</td></tr>
+<tr><th scope="row">Ropa interior menstrual</th><td>No</td><td>Sí</td><td>Requiere lavado y secado; capacidad limitada.</td></tr>
+<tr><th scope="row">Protector diario</th><td>No</td><td>Desechable</td><td>Solo para flujo ligero o manchado.</td></tr></tbody></table></div></div></section>
+<section id="mitos"><div class="wrap">
+<span class="num" aria-hidden="true">06</span><p class="tag">Unidad 9</p><h2>Mitos y realidades</h2>
+<p>Toca una tarjeta para revelar la respuesta.</p>
+<div class="grid my" id="mg" style="margin-top:1rem"></div>
+</div></section>
 
-            <h2 class="title">Contactos</h2>
-            <p class="desc">Toque un nombre para llamar directamente.</p>
+<section id="juega" class="dark"><div class="wrap">
+<span class="num" aria-hidden="true">07</span><p class="tag">Cuestionario</p><h2>Aprende y juega</h2>
+<div class="card" style="color:var(--ink);max-width:720px" id="quiz" aria-live="polite"></div>
+</div></section>
 
-            <div class="lista">
+<section id="calendario" class="dark"><div class="wrap"><p class="tag">Herramienta educativa</p><h2>Calendario menstrual educativo</h2>
+<p class="note">Las predicciones del calendario son aproximaciones educativas y no permiten determinar con certeza la ovulación ni prevenir un embarazo.</p>
+<p>Toca una fecha para marcar un inicio de menstruación <strong>hipotético</strong>. Nada se guarda ni se envía a servidores: al cerrar o recargar la página, los datos desaparecen.</p>
+<p>Ciclo hipotético: <span class="seg" id="cl" role="group" aria-label="Duración del ciclo hipotético"><button data-v="26" aria-pressed="false">26 días</button><button data-v="28" aria-pressed="true">28 días</button><button data-v="32" aria-pressed="false">32 días</button></span> <button id="cp">‹ Mes anterior</button> <output id="cm" class="mono"></output> <button id="cn">Mes siguiente ›</button> <button id="cd">Ver ejemplo ficticio</button> <button id="cr">Borrar datos</button></p>
+<div class="cal" id="cg"></div>
+<p class="mono">M = menstrual · F = folicular · O = ovulación estimada · L = lútea</p><p id="cs" role="status"></p></div></section>
+<section id="acudir"><div class="wrap"><span class="num" aria-hidden="true">08</span><p class="tag">Red de apoyo</p><h2>¿A quién puedo acudir?</h2>
+<p>No tienes que resolver todo sola o solo. Elige tu situación y mira quién puede ayudarte.</p>
+<div id="sk" class="chips" role="group" aria-label="Situación"></div>
+<div id="sr" class="grid" style="margin-top:2.5rem" aria-live="polite"></div>
+<p class="note" style="margin-top:2.5rem"><strong>Urgencias en México: 911.</strong> Dolor intenso repentino, desmayo o sangrado con debilidad importante requieren atención inmediata. Esta guía orienta y no sustituye la valoración de un profesional de la salud.</p></div></section>
+<section id="biblioteca" class="pale"><div class="wrap">
+<span class="num" aria-hidden="true">09</span><p class="tag">Unidad 10 · Biblioteca</p><h2>Biblioteca y sociedad</h2>
+<p style="max-width:42em">La educación menstrual, la dignidad menstrual y el acceso a productos e información son parte de los derechos a la salud y a la educación. El estigma y la desinformación dificultan que las y los estudiantes pidan ayuda a tiempo.</p>
+<h3>Videos y audios</h3><div class="grid" style="margin-top:1.5rem">
+<a class="card vid" href="https://kidshealth.org/CHW/es/teens/menstruation.html" target="_blank" rel="noopener"><span class="mono">▶ Video · Español</span><h3>El ciclo menstrual</h3><p>Nemours KidsHealth. Muestra qué sucede durante el ciclo y por qué. Está dentro de la página «Todo sobre la menstruación».</p><span class="mono">Ver en la fuente original ↗</span></a>
+<a class="card vid" href="https://nuevaescuelamexicana.sep.gob.mx/contenido/recurso/control-hormonal-del-ciclo-menstrual/" target="_blank" rel="noopener"><span class="mono">▶ Video · Español</span><h3>Control hormonal del ciclo menstrual</h3><p>Nueva Escuela Mexicana (SEP). Explica el ciclo y ofrece consejos útiles para estudiantes.</p><span class="mono">Ver en la fuente original ↗</span></a>
+<a class="card vid" href="https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/en-que-consiste-el-ciclo-menstrual/" target="_blank" rel="noopener"><span class="mono">▶ Programa · Español</span><h3>¿En qué consiste el ciclo menstrual?</h3><p>Nueva Escuela Mexicana (SEP). Colección con videos sobre el ciclo y los mitos y realidades de la menstruación.</p><span class="mono">Ver en la fuente original ↗</span></a>
+<a class="card vid" href="https://www.unicef.org/mexico/mis-d%C3%ADas-de-luna" target="_blank" rel="noopener"><span class="mono">▶ Podcast en video · Español</span><h3>Mis días de luna</h3><p>UNICEF México. Episodios sobre la primera menstruación, cambios físicos y emocionales, mitos y estigmas, y derechos menstruales.</p><span class="mono">Ver en la fuente original ↗</span></a></div>
+<p class="mono" style="margin-top:1rem">No se incrustan los reproductores: cada video se abre en el sitio oficial para respetar su licencia y subtítulos.</p>
+<h3>Lecturas institucionales</h3><ul><li>UNICEF México. <em>¿Cómo vivir la menstruación sin estigma?</em> (manuales de salud menstrual). <a href="https://www.unicef.org/mexico/informes/vivir-la-menstruacion-sin-estigma" target="_blank" rel="noopener">unicef.org/mexico</a></li><li>IMSS. <em>Guía de cuidado adolescente</em>. <a href="https://www.imss.gob.mx/salud-en-linea/guia-cuidado-adolescente" target="_blank" rel="noopener">imss.gob.mx</a></li><li>IMSS. Boletín de prensa No. 451/2022 sobre trastornos menstruales. <a href="https://www.imss.gob.mx/node/102846" target="_blank" rel="noopener">imss.gob.mx</a></li></ul>
+<h3 style="margin-top:1.5rem">Bibliografía y fuentes institucionales</h3>
+<ul>
+<li>Organización Mundial de la Salud. (s. f.). <em>Salud sexual y reproductiva</em>. <a href="https://www.who.int">www.who.int</a></li>
+<li>MedlinePlus. (s. f.). <em>Menstruación</em> (Biblioteca Nacional de Medicina de EE. UU.). <a href="https://medlineplus.gov/spanish/">medlineplus.gov/spanish</a></li>
+<li>American College of Obstetricians and Gynecologists. (s. f.). <em>Recursos para pacientes</em>. <a href="https://www.acog.org">www.acog.org</a></li>
+<li>NHS. (s. f.). <em>Periods</em>. <a href="https://www.nhs.uk">www.nhs.uk</a></li>
+<li>Secretaría de Salud (México). (s. f.). <a href="https://www.gob.mx/salud">www.gob.mx/salud</a></li>
+</ul>
+<p class="mono">Consulta cada sitio para localizar el artículo exacto y su fecha.</p>
+</div></section>
 
-                <div class="contacto" style="--d:0ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522283123524'; regresar();">
-                        <div class="who"><strong>David</strong><span>+52 228 312 3524</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
+<section id="glosario"><div class="wrap">
+<span class="num" aria-hidden="true">10</span><p class="tag">Glosario</p><h2>Glosario interactivo</h2>
+<label for="gs" class="mono">Buscar término</label><input type="search" id="gs" placeholder="Ej. endometrio">
+<p id="gl" style="margin:.8rem 0"></p><div id="gd"></div>
+</div></section>
 
-                <div class="contacto" style="--d:40ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522281567186'; regresar();">
-                        <div class="who"><strong>Adriana</strong><span>+52 228 156 7186</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:80ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522283611513'; regresar();">
-                        <div class="who"><strong>Mónica</strong><span>+52 228 361 1513</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:120ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522299848615'; regresar();">
-                        <div class="who"><strong>Eduardo</strong><span>+52 229 984 8615</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:160ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522284106817'; regresar();">
-                        <div class="who"><strong>Sergio</strong><span>+52 228 410 6817</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:200ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522281245180'; regresar();">
-                        <div class="who"><strong>Eduardo</strong><span>+52 228 124 5180</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:240ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522282972364'; regresar();">
-                        <div class="who"><strong>Héctor</strong><span>+52 228 297 2364</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:280ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522281476572'; regresar();">
-                        <div class="who"><strong>Óscar</strong><span>+52 228 147 6572</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:320ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522283632102'; regresar();">
-                        <div class="who"><strong>David</strong><span>+52 228 363 2102</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:360ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522281257340'; regresar();">
-                        <div class="who"><strong>Aldo</strong><span>+52 228 125 7340</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:400ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522281781492'; regresar();">
-                        <div class="who"><strong>Betsabe</strong><span>+52 228 178 1492</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-                <div class="contacto" style="--d:440ms">
-                    <div class="inner" onclick="event.stopPropagation(); location.href='tel:+522283412324'; regresar();">
-                        <div class="who"><strong>Gemma</strong><span>+52 228 341 2324</span></div>
-                        <span class="call-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6.2 6.2l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="extra">
-                <a class="pill-link priority" href="https://www.google.com.mx/maps/dir//19.497249,-96.852978" target="_blank" rel="noopener" onclick="event.stopPropagation(); regresar();">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 4l9 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Casa
-                </a>
-                <a class="pill-link" href="https://drive.google.com/file/d/1_3a2bftyLXi77zKI1tZLFcgqKPP1vEcM/view?usp=sharing" target="_blank" rel="noopener" onclick="event.stopPropagation(); regresar();">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                    Archivo 1909
-                </a>
-            </div>
-
-            <footer class="note" style="text-align: justify; text-align-last: center;">Estos datos están destinados únicamente para ser utilizados en caso de una emergencia. Por favor, no comparta, almacene ni haga un uso indebido de esta información. Gracias por respetar la privacidad de los contactos.</footer>
-            <footer class="note">Toque fuera de la lista para bloquear de nuevo.</footer>
-
-        </div>
-
-        <!-- POPUP DE BIENVENIDA -->
-        <div class="modal-overlay" id="welcome-modal" onclick="event.stopPropagation()">
-            <div class="modal-card">
-                <p class="modal-eyebrow">Antes de continuar</p>
-                <h3>Gracias por su ayuda</h3>
-                <p style="text-align: justify;">Esta página reúne los contactos de las personas a quienes sería necesario informar en caso de una emergencia.</p>
-                <p style="text-align: justify;">Si ha llegado hasta aquí, es porque me ha facilitado su teléfono al no poder utilizar el mío.</p>
-                <p style="text-align: justify;">Lamento las molestias que esto pueda ocasionarle y agradezco su disposición para brindarme su ayuda.</p>
-                <button onclick="closeModal()">Entendido</button>
-            </div>
-        </div>
-
-    </div>
-</main>
+<footer><div class="wrap grid">
+<div><h3 style="color:#F4DCE2">Ciclo y salud menstrual — Proyecto educativo</h3><p>Plataforma para conocer, comprender y cuidar la salud menstrual.</p><p class="mono" style="color:#E9B8C5">Contenido actualizado: diciembre de 2026</p></div>
+<div><p>Este sitio tiene fines exclusivamente educativos e informativos. Su contenido no sustituye la valoración, orientación ni atención de profesionales de la salud.</p><p><a href="#biblioteca">Fuentes y bibliografía</a> · <a href="#inicio">Volver al inicio</a></p></div>
+</div></footer>
 
 <script>
-    let realPass = "";
+const $=s=>document.querySelector(s);
+let store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* tema y movimiento */
+const root=document.documentElement;
+let tv=TH.get();document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tv));segb('#theme',v=>{tv=v;store.set('th',v);TH.apply(v)});TH.q.addEventListener('change',()=>TH.apply(tv));
+$('#calm').onclick=e=>{const on=document.body.classList.toggle('calm');e.target.setAttribute('aria-pressed',on);store.set('calm',on?'1':'')};
+if(store.get('calm')){document.body.classList.add('calm');$('#calm').setAttribute('aria-pressed','true')}
+const sb=$('#sb'),sbt=$('#sbt'),sbs=$('#sbs');
+function sbo(o){sb.classList.toggle('open',o);sbs.classList.toggle('on',o);sbt.setAttribute('aria-expanded',o);if(o)$('#sbx').focus()}
+sbt.onclick=()=>sbo(true);$('#sbx').onclick=()=>sbo(false);sbs.onclick=()=>sbo(false);
+sb.addEventListener('click',e=>{if(innerWidth<1100&&e.target.closest('#nl a,#gr a'))sbo(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sb.classList.contains('open')&&!wd.open)sbo(false);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sbo(true);$('#gq').focus()}});
+$('#wbtn').onclick=()=>{sbo(false);showW()};
+/* modal */
+const wd=$('#welcome');
+function showW(){if(!wd.open)wd.showModal()}
+function closeW(){wd.close()}
+$('#wx').onclick=closeW;$('#wgo').onclick=()=>{closeW();location.hash='#ciclo'};
+$('#wabout').onclick=()=>{$('#about').hidden=false};
+$('#reopen').onclick=showW;
+wd.addEventListener('click',e=>{if(e.target===wd)closeW()});
+showW();
+/* progreso y sección activa */
+const secs=[...document.querySelectorAll('header[id],section[id]')],links=[...document.querySelectorAll('#nl a')];
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';let c=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<120)c=s.id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+c))},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+/* anatomía */
+const A=[
+['Ovarios',65,128,'A los lados del útero, en la pelvis.','Producen ovocitos y las hormonas estrógenos y progesterona.','En ellos maduran los folículos y se forma el cuerpo lúteo tras la ovulación.'],
+['Trompas uterinas (de Falopio)',110,92,'Parten del útero hacia cada ovario.','Conducen el ovocito liberado hacia el útero; ahí ocurre normalmente la fecundación.','Captan el ovocito en la ovulación.'],
+['Útero',200,150,'En el centro de la pelvis, entre vejiga y recto.','Órgano muscular donde se aloja un embrión si hay embarazo.','Su revestimiento interno, el endometrio, cambia durante todo el ciclo.'],
+['Endometrio',200,165,'Capa interna del útero.','Se engrosa para recibir un posible embrión.','Si no hay fecundación, se desprende: es la menstruación.'],
+['Cérvix (cuello uterino)',200,244,'Parte inferior del útero, que se abre a la vagina.','Comunica el útero con la vagina; produce moco cervical.','El moco cambia de textura según la fase y las hormonas.'],
+['Vagina',200,330,'Canal que va del cérvix al exterior (vulva).','Canal por donde sale el flujo menstrual y el parto vaginal.','Por ella sale la sangre menstrual.']];
+$('#hsg').innerHTML=A.map((a,i)=>`<g class="hs" tabindex="0" role="button" aria-label="${a[0]}" data-i="${i}"><circle cx="${a[1]}" cy="${a[2]}" r="12"/><text x="${a[1]}" y="${a[2]+4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">${i+1}</text></g>`).join('');
+function showA(i){const a=A[i];document.querySelectorAll('.hs').forEach((g,j)=>g.classList.toggle('sel',j==i));$('#ainfo').innerHTML=`<p class="tag">Estructura ${i+1}</p><h3>${a[0]}</h3><p><strong>Ubicación:</strong> ${a[3]}</p><p><strong>Función:</strong> ${a[4]}</p><p><strong>Con el ciclo:</strong> ${a[5]}</p>`}
+document.querySelectorAll('.hs').forEach(g=>{g.onclick=()=>showA(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showA(+g.dataset.i)}}});
+/* simulador */
+const P=[[1,5,'Fase menstrual','#762D49','El endometrio se desprende y ocurre el sangrado. Estrógenos y progesterona están bajos; la FSH comienza a subir. Duración y flujo varían.'],[6,13,'Fase folicular','#E9B8C5','La FSH estimula el crecimiento de folículos; un folículo domina y produce estrógenos, que reconstruyen el endometrio.'],[14,14,'Ovulación','#D96B88','El pico de LH desencadena la liberación del ovocito. El moco cervical se vuelve más claro y elástico. Es parte de la ventana fértil.'],[15,28,'Fase lútea','#B94E70','El folículo se transforma en cuerpo lúteo y produce progesterona. Sin fecundación degenera y las hormonas bajan: inicia un nuevo ciclo.']];
+const g=(d,m,s,h)=>h*Math.exp(-((d-m)**2)/(2*s*s));
+const H={E:d=>.1+g(d,13,2.2,.8)+g(d,21,3.2,.5),Pg:d=>.03+g(d,21,3.2,1),FSH:d=>.12+g(d,2,3,.35)+g(d,13.5,1.3,.4),LH:d=>.08+g(d,14,.9,1)};
+const col={E:'#D96B88',Pg:'#762D49',FSH:'#E0A030',LH:'#2a7f9a'},nm={E:'Estrógenos',Pg:'Progesterona',FSH:'FSH',LH:'LH'},dash={E:'',Pg:'',FSH:'6 4',LH:'2 4'};
+function arc(a0,a1,c){const r=100,p=t=>[120+r*Math.sin(t),120-r*Math.cos(t)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0} ${y0} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}" stroke="${c}" stroke-width="22" fill="none"/>`}
+const T=2*Math.PI/28;
+$('#ring').innerHTML=P.map(p=>arc((p[0]-1)*T+.01,p[1]*T-.01,p[3])).join('')+'<g id="mk"><circle r="9" fill="#fff" stroke="#451C32" stroke-width="3"/></g><text x="120" y="118" text-anchor="middle" font-size="12" fill="currentColor">Día</text><text id="rd" x="120" y="144" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor" font-family="Fraunces,serif">1</text>';
+let ch='';for(let k in H){let pth='';for(let d=1;d<=28;d+=.5)pth+=(d==1?'M':'L')+(40+(d-1)*(500/27)).toFixed(1)+' '+(210-H[k](d)*170).toFixed(1);ch+=`<path d="${pth}" fill="none" stroke="${col[k]}" stroke-width="3" stroke-dasharray="${dash[k]}"/>`}
+ch+='<line id="cl" y1="20" y2="210" stroke="#B94E70" stroke-width="2"/><line x1="40" x2="540" y1="210" y2="210" stroke="#81777C"/>';
+let lx=44;for(let k in H){ch+=`<rect x="${lx}" y="228" width="16" height="4" fill="${col[k]}"/><text x="${lx+20}" y="234" font-size="11" fill="#6b6166">${nm[k]}</text>`;lx+=120}
+ch+='<text x="40" y="18" font-size="11" fill="#6b6166">Día 1 → 28 (nivel relativo)</text>';$('#chart').innerHTML=ch;
+function upd(d){d=+d;$('#day').value=d;$('#dv').textContent=d;$('#rd').textContent=d;
+const p=P.find(p=>d>=p[0]&&d<=p[1]);$('#ph').textContent='Día '+d;$('#pt').textContent=p[2];$('#px').textContent=p[4];
+const a=(d-.5)*T;$('#mk').setAttribute('transform',`translate(${120+100*Math.sin(a)} ${120-100*Math.cos(a)})`);
+$('#cl').setAttribute('x1',40+(d-1)*(500/27));$('#cl').setAttribute('x2',40+(d-1)*(500/27));
+const e=d<=5?15:d<=14?15+(d-5)*8:d<=24?88+Math.min(12,(d-14))*1:Math.max(25,100-(d-24)*18);
 
-    window.addEventListener("DOMContentLoaded", () => {
-        setTimeout(() => {
-            document.getElementById("welcome-modal").classList.add("show");
-        }, 400);
-    });
-
-    function maskInput(e) {
-        const input = e.target;
-        const val = input.value;
-
-        if (val.length > realPass.length) {
-            const added = val.slice(realPass.length).replace(/[^0-9]/g, "");
-            realPass = (realPass + added).slice(0, 12);
-        } else {
-            realPass = realPass.slice(0, val.length);
-        }
-
-        input.value = "*".repeat(realPass.length);
-
-        const err = document.getElementById("err");
-        if (err.classList.contains("show")) {
-            err.classList.remove("show");
-        }
-    }
-
-    let transitioning = false;
-
-    function handleBackgroundClick() {
-        const numeros = document.getElementById("numeros");
-        if (numeros.style.display === "block") {
-            regresar();
-        }
-    }
-
-    function acceder() {
-        if (transitioning) return;
-        if (realPass === "654125875369") {
-            transitioning = true;
-            const login = document.getElementById("login");
-            const numeros = document.getElementById("numeros");
-            login.classList.add("screen-out");
-            setTimeout(() => {
-                login.style.display = "none";
-                login.classList.remove("screen-out");
-                numeros.style.display = "block";
-                transitioning = false;
-            }, 320);
-        } else {
-            const err = document.getElementById("err");
-            err.classList.remove("show");
-            void err.offsetWidth;
-            err.classList.add("show");
-            const shell = document.querySelector(".input-shell");
-            shell.style.animation = "none";
-            void shell.offsetWidth;
-            shell.style.animation = "shake-in 480ms " + getComputedStyle(document.documentElement).getPropertyValue("--ease");
-        }
-    }
-
-    function closeModal() {
-        document.getElementById("welcome-modal").classList.remove("show");
-    }
-
-    function regresar() {
-        if (transitioning) return;
-        transitioning = true;
-        const login = document.getElementById("login");
-        const numeros = document.getElementById("numeros");
-        numeros.classList.add("screen-out");
-        setTimeout(() => {
-            numeros.style.display = "none";
-            numeros.classList.remove("screen-out");
-            realPass = "";
-            const pass = document.getElementById("pass");
-            if (pass) pass.value = "";
-            login.style.display = "";
-            transitioning = false;
-        }, 320);
-    }
+const fr=d<=5?6:d<=13?6+(d-5)*2:d==14?0:0,cl=d>14&&d<=24?10+Math.min(d-14,6):d>24?Math.max(4,16-(d-24)*3):0;
+$('#fol').innerHTML=d==14?'<circle cx="150" cy="35" r="26" fill="#E9B8C5"/><circle cx="215" cy="35" r="7" fill="#762D49"/><path d="M180 35h22" stroke="#762D49" stroke-width="2" stroke-dasharray="3 3"/><text x="10" y="64" font-size="11" fill="#762D49">Se libera el ovocito</text>':d>14?`<circle cx="150" cy="35" r="${cl+10}" fill="#E0A030" opacity=".8"/><text x="10" y="64" font-size="11" fill="#762D49">Cuerpo lúteo</text>`:`<circle cx="150" cy="35" r="${fr+8}" fill="#E9B8C5" stroke="#762D49" stroke-width="2"/><circle cx="150" cy="35" r="4" fill="#762D49"/><text x="10" y="64" font-size="11" fill="#762D49">Folículo en desarrollo</text>`}
+$('#day').oninput=e=>upd(e.target.value);
+$('#prev').onclick=()=>upd(+$('#day').value>1?+$('#day').value-1:28);
+$('#next').onclick=()=>upd(+$('#day').value<28?+$('#day').value+1:1);
+let tm;$('#play').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'⏸ Pausar':'▶ Reproducir';clearInterval(tm);if(on)tm=setInterval($('#next').onclick,700)};
+upd(1);
+/* hormonas */
+const HM=[['Estrógenos','Ovarios (folículos)','Reconstruyen el endometrio y favorecen el pico de LH.','Fase folicular, previo a la ovulación'],['Progesterona','Cuerpo lúteo','Estabiliza el endometrio para un posible embarazo.','Fase lútea'],['FSH (hormona foliculoestimulante)','Hipófisis','Estimula el crecimiento de folículos ováricos.','Inicio del ciclo'],['LH (hormona luteinizante)','Hipófisis','Su pico desencadena la ovulación y forma el cuerpo lúteo.','Alrededor de la ovulación'],['GnRH (hormona liberadora de gonadotropinas)','Hipotálamo','Indica a la hipófisis liberar FSH y LH.','Se libera en pulsos durante todo el ciclo']];
+$('#hg').innerHTML=HM.map(h=>`<div class="card"><h3>${h[0]}</h3><p><strong>Se produce en:</strong> ${h[1]}</p><p>${h[2]}</p><p class="mono">${h[3]}</p></div>`).join('');
+/* faq */
+const F=[['¿A qué edad aparece la primera menstruación?','La menarquia suele ocurrir entre los 9 y los 15 años, con variaciones normales.'],['¿Cuánto dura normalmente un ciclo?','En adolescentes suele estar entre 21 y 45 días; en personas adultas, entre 21 y 35. Se cuenta desde el primer día de sangrado hasta el día anterior al siguiente.'],['¿Es normal tener cólicos?','Cierta molestia es frecuente, pero el dolor que impide tus actividades no debe normalizarse: consulta.'],['¿Qué sucede durante la ovulación?','Un folículo maduro libera un ovocito, tras el pico de LH. El ovocito vive unas 24 horas; los espermatozoides pueden sobrevivir varios días.'],['¿Se puede hacer ejercicio durante la menstruación?','Sí. La actividad física suele ayudar a algunos síntomas; adapta la intensidad a cómo te sientas.'],['¿Qué significa un retraso?','Puede deberse a embarazo, estrés, cambios de peso, enfermedad u otras causas. Si es frecuente o dudas, consulta.']];
+$('#faq').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+/* mitos */
+const M=[['Todas las personas tienen ciclos de 28 días','Mito','La duración varía; 28 días es solo un promedio.','OMS / ACOG'],['La menstruación es sangre sucia','Mito','Es sangre y tejido endometrial; no es impura.','MedlinePlus'],['No se puede hacer ejercicio durante la menstruación','Mito','Se puede, según cómo te sientas.','NHS'],['El dolor intenso siempre es normal','Mito','El dolor incapacitante merece valoración médica.','ACOG'],['La menstruación se sincroniza entre quienes conviven','Depende','La evidencia es limitada e inconsistente; no hay consenso firme.','Literatura científica'],['No es posible embarazarse cerca de la menstruación','Mito','Es poco probable pero posible, sobre todo en ciclos cortos.','NHS'],['El flujo vaginal siempre indica infección','Mito','El flujo es normal y cambia con el ciclo; cambios con olor o picazón sí requieren consulta.','MedlinePlus'],['La ovulación ocurre siempre el día 14','Mito','Depende de la duración del ciclo y varía entre ciclos.','ACOG'],['La sangre menstrual es igual a la de una herida','Mito','Su composición es distinta: incluye tejido endometrial y moco.','MedlinePlus'],['Los productos internos eliminan la virginidad','Mito','La virginidad no es un concepto médico; tampones y copa no cambian nada.','NHS'],['La menstruación debe durar exactamente cinco días','Mito','Lo común va de 2 a 7 días.','ACOG'],['Los cambios de humor afectan a todas por igual','Mito','Varían mucho entre personas.','ACOG'],['Los cólicos no tienen tratamiento','Mito','Hay medidas y tratamientos; consulta a un profesional.','NHS'],['La copa menstrual es de un solo uso','Mito','Es reutilizable si se limpia según el fabricante.','Instrucciones del fabricante'],['La ausencia de menstruación siempre significa embarazo','Mito','Hay muchas otras causas posibles.','MedlinePlus']];
+$('#mg').innerHTML=M.map((m,i)=>`<div><button class="q" aria-expanded="false" data-i="${i}"><span class="mono">Afirmación ${i+1}</span><br>«${m[0]}»</button><div class="card" hidden></div></div>`).join('');
+$('#mg').onclick=e=>{const b=e.target.closest('button.q');if(!b)return;const m=M[b.dataset.i],c=b.nextElementSibling,o=c.hidden;c.hidden=!o;b.setAttribute('aria-expanded',o);c.innerHTML=`<strong>${m[1]}.</strong> ${m[2]}<br><span class="mono">Fuente: ${m[3]}</span>`};
+/* quiz */
+const Q=[['¿Qué capa del útero se desprende en la menstruación?',['Miometrio','Endometrio','Cérvix','Trompa'],1,'Es el endometrio.'],['¿Qué hormona provoca el pico previo a la ovulación?',['LH','Progesterona','Insulina','GnRH'],0,'El pico de LH desencadena la ovulación.'],['¿Dónde se forma el cuerpo lúteo?',['Útero','Hipófisis','Ovario','Vagina'],2,'Se forma en el ovario tras la ovulación.'],['¿Cuál es la hormona dominante de la fase lútea?',['Progesterona','FSH','Estrógenos','Oxitocina'],0,'La produce el cuerpo lúteo.'],['La ovulación ocurre siempre el día 14.',['Verdadero','Falso, varía','Solo con 28 días exactos','Solo en la mañana'],1,'Varía entre personas y ciclos.'],['¿Qué estructura es externa?',['Ovario','Útero','Vulva','Trompa'],2,'La vulva es la anatomía externa.'],['¿Qué hace la FSH?',['Estimula folículos','Forma el endometrio solo','Produce óvulos','Provoca sangrado'],0,'Estimula el crecimiento folicular.'],['Una copa menstrual es:',['Desechable','Reutilizable','De un solo día','Peligrosa siempre'],1,'Es reutilizable con limpieza adecuada.'],['¿Qué debe hacer alguien con dolor menstrual incapacitante?',['Aguantar','Consultar','Dejar de comer','Ignorarlo'],1,'No se debe normalizar.'],['¿El ciclo se cuenta desde…?',['La ovulación','El primer día de sangrado','El último día','El día 14'],1,'Desde el primer día de sangrado.']];
+let qi=0,qs=0;const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}};sh(Q);
+function qr(){const q=$('#quiz');if(qi>=Q.length){q.innerHTML=`<h3>Resultado: ${qs} de ${Q.length}</h3><div class="bar"><i style="width:${qs/Q.length*100}%"></i></div><p>${qs>=8?'¡Excelente dominio del tema!':qs>=5?'Buen avance; repasa las unidades.':'Repasa las unidades e inténtalo de nuevo.'}</p><button class="pri" id="rt">Repetir</button>`;$('#rt').onclick=()=>{sh(Q);qi=qs=0;qr()};return}
+const c=Q[qi];q.innerHTML=`<p class="mono">Pregunta ${qi+1} de ${Q.length}</p><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h3 style="margin-top:1rem">${c[0]}</h3>`+c[1].map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')+'<p id="fb"></p>';
+q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===c[2];if(ok)qs++;q.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i===c[2])x.classList.add('ok');else if(x===b)x.classList.add('no')});$('#fb').innerHTML=`<strong>${ok?'Correcto.':'Incorrecto.'}</strong> ${c[3]} <button class="pri" id="nx">${qi+1<Q.length?'Siguiente':'Ver resultado'}</button>`;$('#nx').focus();$('#nx').onclick=()=>{qi++;qr()}})}
+qr();
+/* glosario */
+const G=[['Amenorrea','Ausencia de menstruación (primaria o secundaria).'],['Anovulación','Ciclo en que no se libera un ovocito.'],['Cérvix','Cuello del útero.'],['Clítoris','Órgano externo con función sensorial.'],['Cuerpo lúteo','Estructura que se forma en el ovario tras la ovulación y produce progesterona.'],['Dismenorrea','Dolor durante la menstruación.'],['Endometriosis','Condición en que tejido similar al endometrio crece fuera del útero.'],['Endometrio','Capa interna del útero que se engrosa y se desprende.'],['Estrógenos','Hormonas ováricas que reconstruyen el endometrio.'],['Fase folicular','Primera parte del ciclo, con maduración de folículos.'],['Fase lútea','Parte del ciclo posterior a la ovulación.'],['Folículo','Estructura del ovario que contiene un ovocito.'],['FSH','Hormona foliculoestimulante.'],['GnRH','Hormona del hipotálamo que regula a FSH y LH.'],['Hipotálamo','Región cerebral que inicia el control hormonal del ciclo.'],['Hipófisis','Glándula que libera FSH y LH.'],['LH','Hormona luteinizante; su pico causa la ovulación.'],['Menarquia','Primera menstruación.'],['Menopausia','Fin permanente de la menstruación.'],['Menstruación','Sangrado por desprendimiento del endometrio.'],['Mioma','Tumor benigno del músculo uterino.'],['Moco cervical','Secreción del cérvix que cambia con el ciclo.'],['Ovario','Gónada que produce ovocitos y hormonas.'],['Ovocito','Célula sexual femenina.'],['Ovulación','Liberación de un ovocito.'],['Progesterona','Hormona que prepara y mantiene el endometrio.'],['Síndrome de ovario poliquístico','Condición hormonal que puede causar ciclos irregulares.'],['Síndrome premenstrual','Síntomas físicos y emocionales antes de la menstruación.'],['Trompa uterina','Conducto que lleva el ovocito al útero.'],['Útero','Órgano muscular donde se aloja un embrión.'],['Vagina','Canal interno entre el cérvix y la vulva.'],['Vulva','Genitales externos.'],['Ventana fértil','Días en que el embarazo es posible alrededor de la ovulación.']];
+function rg(){const t=$('#gs').value.toLowerCase().trim(),l=G.filter(x=>!t||x[0].toLowerCase().includes(t)||x[1].toLowerCase().includes(t));$('#gl').textContent=l.length+' términos';$('#gd').innerHTML=l.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')||'<p>Sin resultados.</p>'}
+$('#gs').oninput=rg;rg();
 </script>
-
-</body>
+<script>
+(function(){
+const $=s=>document.querySelector(s);let L=28,d=1,tm=0,hl=-1;
+const o=()=>L-14,ph=x=>x<=5?0:x<o()?1:x==o()?2:3;
+const PH=[['Fase menstrual','El endometrio se desprende y ocurre el sangrado. Estrógenos y progesterona están bajos y la FSH comienza a subir.'],['Fase folicular','La FSH favorece el crecimiento de varios folículos; uno se vuelve dominante y sus estrógenos reconstruyen el endometrio.'],['Ovulación','Tras el aumento brusco de LH, el folículo dominante libera el ovocito. El moco cervical se vuelve claro y elástico.'],['Fase lútea','El folículo se transforma en cuerpo lúteo y produce progesterona. Sin fecundación degenera, las hormonas bajan y empieza otro ciclo.']];
+const g=(x,m,s,h)=>h*Math.exp(-((x-m)**2)/(2*s*s));
+const H=[x=>.1+g(x,o()-1,2.2,.8)+g(x,o()+7,3.2,.5),x=>.03+g(x,o()+7,3.2,1),x=>.12+g(x,2,3,.35)+g(x,o()-.5,1.3,.4),x=>.08+g(x,o(),.9,1)];
+const NM=['Estrógenos','Progesterona','FSH','LH'],DA=['','8 3','6 4','2 4'],RC=['#D96B88','#E9B8C5','#FFF8F3','#C25577'];
+function ring(){const r=100,T=2*Math.PI/L,pt=a=>[120+r*Math.sin(a),120-r*Math.cos(a)],R=[[1,5],[6,o()-1],[o(),o()],[o()+1,L]];
+$('#ring').innerHTML=R.map((q,i)=>{const a0=(q[0]-1)*T+.02,a1=q[1]*T-.02,[x0,y0]=pt(a0),[x1,y1]=pt(a1);return `<path d="M${x0} ${y0} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}" stroke="${RC[i]}" stroke-width="22" fill="none"/>`}).join('')+'<g id="mk"><circle r="9" fill="#FFF8F3" stroke="#451C32" stroke-width="3"/></g><text x="120" y="116" text-anchor="middle" font-size="12" fill="#F4DCE2">Día</text><text id="rd" x="120" y="144" text-anchor="middle" font-size="30" font-weight="700" fill="#F4DCE2" font-family="Fraunces,serif">1</text>'}
+function chart(){const X=x=>40+(x-1)*(500/(L-1)),Y=v=>210-v*170;let s='';
+for(let i=0;i<=4;i++)s+=`<line x1="40" x2="540" y1="${210-i*42.5}" y2="${210-i*42.5}" style="stroke:var(--chart-grid)"/>`;
+H.forEach((f,k)=>{let p='';for(let x=1;x<=L;x+=.5)p+=(x==1?'M':'L')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);s+=`<path d="${p}" fill="none" style="stroke:var(--c${k+1})" stroke-width="${hl==k?5:3}" stroke-dasharray="${DA[k]}" opacity="${hl<0||hl==k?1:.18}"/>`});
+s+='<line id="cl" y1="20" y2="210" style="stroke:var(--text)" stroke-width="2"/>';
+NM.forEach((n,k)=>{const lx=40+k*128;s+=`<line x1="${lx}" x2="${lx+24}" y1="231" y2="231" style="stroke:var(--c${k+1})" stroke-width="3" stroke-dasharray="${DA[k]}"/><text x="${lx+28}" y="235" font-size="11">${n}</text>`});
+s+=`<text x="40" y="14" font-size="11">Nivel relativo (esquema cualitativo) · día 1 a ${L}</text><text x="${X(o())}" y="226" font-size="10" text-anchor="middle">Ov.</text>`;$('#chart').innerHTML=s}
+function endo(x){const q=o(),t=x<=5?.5-.07*x:x<=q?.15+.6*(x-5)/(q-5):x<=L-2?.75+.2*Math.min(1,(x-q)/6):.6-.15*(x-(L-2)),h=8+t*52;
+$('#eb2').innerHTML=`<rect x="10" y="8" width="280" height="74" rx="14" style="fill:var(--surface-alt);stroke:var(--heading)" stroke-width="2"/><rect x="24" y="${76-h}" width="252" height="${h}" rx="6" style="fill:var(--accent)" opacity=".85"/>${x<=5?'<circle cx="70" cy="70" r="4" style="fill:var(--danger)"/><circle cx="160" cy="72" r="4" style="fill:var(--danger)"/><text x="190" y="30" font-size="11" style="fill:var(--text)">Sangrado</text>':''}<text x="150" y="96" font-size="10" text-anchor="middle" style="fill:var(--chart-label)">Esquema cualitativo, sin escala real</text>`;
+$('#eb2').setAttribute('aria-label','Esquema del endometrio, día '+x+': '+(t<.3?'delgado':t<.7?'en crecimiento':'grueso'))}
+function ovar(x){const q=o(),p=ph(x);let s='';
+if(x<q){const r=x<=5?5+x:10+(x-5)*14/(q-5);s+=`<circle cx="70" cy="35" r="7" style="fill:var(--surface-alt);stroke:var(--heading)"/><circle cx="215" cy="40" r="6" style="fill:var(--surface-alt);stroke:var(--heading)"/><circle cx="150" cy="35" r="${r}" style="fill:var(--surface-alt);stroke:var(--heading)" stroke-width="2"/><circle cx="150" cy="35" r="3" style="fill:var(--heading)"/>`}
+else if(x==q)s+='<circle cx="120" cy="35" r="24" style="fill:var(--surface-alt);stroke:var(--heading)" stroke-width="2"/><circle cx="205" cy="22" r="6" style="fill:var(--heading)"/><path d="M150 32 L190 24" style="stroke:var(--heading)" stroke-width="2" stroke-dasharray="3 3"/>';
+else{const r=x<=L-4?16:Math.max(5,16-(x-(L-4))*3);s+=`<circle cx="150" cy="35" r="${r}" style="fill:var(--warning)"/>`}
+s+=`<text x="10" y="66" font-size="11" style="fill:var(--text)">${['Folículos en reclutamiento','Folículo dominante en crecimiento','Ovulación: se libera el ovocito','Cuerpo lúteo (degenera sin fecundación)'][p]}</text>`;$('#fol').innerHTML=s}
+function upd(x){d=Math.max(1,Math.min(L,+x));const p=ph(d),a=(d-.5)*2*Math.PI/L;
+$('#day').value=d;$('#day').setAttribute('aria-valuetext','Día '+d+', '+PH[p][0]);$('#dv').textContent=d;$('#rd').textContent=d;
+$('#ph').textContent='Día '+d+' de '+L;$('#pt').textContent=PH[p][0];$('#px').textContent=PH[p][1]+(p==2?' En este ciclo hipotético de '+L+' días ocurre cerca del día '+o()+': no siempre es el 14.':'');
+$('#cmp').textContent='Ovulación estimada: ciclo de 26 días → día 12 · 28 días → día 14 · 32 días → día 18';
+$('#mk').setAttribute('transform',`translate(${120+100*Math.sin(a)} ${120-100*Math.cos(a)})`);
+const cx=40+(d-1)*(500/(L-1));$('#cl').setAttribute('x1',cx);$('#cl').setAttribute('x2',cx);endo(d);ovar(d);
+document.querySelectorAll('#pb button').forEach((b,i)=>b.setAttribute('aria-pressed',i==p))}
+function build(){ring();chart();$('#pb').replaceChildren();['Menstrual','Folicular','Ovulación','Lútea'].forEach((n,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>upd([1,6,o(),o()+1][i]);$('#pb').append(b,' ')});upd(Math.min(d,L))}
+function stop(){clearInterval(tm);tm=0;const b=$('#play');b.setAttribute('aria-pressed','false');b.textContent='▶ Reproducir'}
+segb('#len',v=>{L=+v;$('#day').max=L;build()});
+$('#day').oninput=e=>upd(e.target.value);
+$('#prev').onclick=()=>upd(d>1?d-1:L);$('#next').onclick=()=>upd(d<L?d+1:1);
+$('#play').onclick=()=>{if(tm)return stop();const b=$('#play');b.setAttribute('aria-pressed','true');b.textContent='⏸ Pausar';tm=setInterval(()=>upd(d<L?d+1:1),900)};
+$('#rs').onclick=()=>{stop();upd(1)};
+new IntersectionObserver(e=>{if(!e[0].isIntersecting)stop()}).observe($('#ciclo'));
+const hb=document.createElement('div');hb.className='chips';hb.setAttribute('role','group');hb.setAttribute('aria-label','Resaltar una hormona en la gráfica');hb.style.marginTop='1.5rem';[['Todas',-1],...NM.map((n,i)=>[n,i])].forEach(([n,i])=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',i===-1);b.onclick=()=>{hl=i;hb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));chart();upd(d)};hb.append(b,' ')});$('#chart').before(hb);
+build();
+})();
+(function(){
+const $=s=>document.querySelector(s),I=[['Inicio','Portada y bienvenida','#inicio','Capítulos'],['Conoce tu cuerpo','Anatomía y diagrama interactivo','#cuerpo','Capítulos'],['El ciclo menstrual','Simulador y fases','#ciclo','Capítulos'],['Hormonas','Regulación hormonal','#hormonas','Capítulos'],['Salud menstrual','Síntomas, productos y señales de alerta','#salud','Capítulos'],['Mitos y realidades','Tarjetas de mitos','#mitos','Capítulos'],['Cuestionario','Aprende y juega','#juega','Capítulos'],['Calendario educativo','Fechas hipotéticas','#calendario','Capítulos'],['Biblioteca','Fuentes y bibliografía','#biblioteca','Capítulos'],['Cólicos y dolor menstrual','Dismenorrea: consulta si el dolor es incapacitante','#salud','Síntomas'],['Síndrome premenstrual','Síntomas antes de la menstruación','#salud','Síntomas'],['Toallas, tampones, copa, ropa interior menstrual, protectores','Productos menstruales','#salud','Productos']];
+A.forEach(a=>I.push([a[0],a[4],'#cuerpo','Órganos']));HM.forEach(h=>I.push([h[0],h[2],'#hormonas','Hormonas']));F.forEach(f=>I.push([f[0],f[1],'#salud','Preguntas']));M.forEach(m=>I.push([m[0],m[2],'#mitos','Mitos']));G.forEach(x=>I.push([x[0],x[1],'#glosario','Glosario']));
+I.push(['A quién acudir','Personas e instituciones de apoyo','#acudir','Capítulos'],['Productos menstruales: comparador','Toalla, tampón, copa, ropa interior menstrual, protector','#productos','Productos'],['Videos y lecturas','Materiales de UNICEF, SEP e IMSS','#biblioteca','Capítulos']);const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let cat='Todas';['Todas',...new Set(I.map(i=>i[3]))].forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.dataset.v=c;b.setAttribute('aria-pressed',c==='Todas');$('#gc').append(b,' ')});segb('#gc',v=>{cat=v;run()});
+function run(){const q=nz($('#gq').value.trim()),c=cat,u=$('#gr');u.replaceChildren();
+const r=I.filter(i=>(c==='Todas'||i[3]===c)&&(!q||nz(i[0]+' '+i[1]).includes(q))).slice(0,25);
+r.forEach(i=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),t=document.createElement('span');a.href=i[2];a.style.cssText='display:block;padding:.6rem 0;border-bottom:1px solid var(--divider)';b.textContent=i[0]+' ';t.textContent='· '+i[3]+' — '+i[1];a.append(b,t);li.append(a);u.append(li)});
+$('#gn').textContent=r.length?r.length+' resultados':'Sin resultados. Prueba con otra palabra o categoría.'}
+$('#gq').oninput=run;
+$('#gq').onkeydown=e=>{if(e.key==='ArrowDown'){const a=$('#gr a');if(a){e.preventDefault();a.focus()}}};
+$('#gr').onkeydown=e=>{const l=[...document.querySelectorAll('#gr a')],i=l.indexOf(document.activeElement);if(e.key==='ArrowDown'&&i<l.length-1){e.preventDefault();l[i+1].focus()}if(e.key==='ArrowUp'){e.preventDefault();(i>0?l[i-1]:$('#gq')).focus()}};
+run();
+})();
+(function(){
+const $=s=>document.querySelector(s),MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],FN=['menstrual','folicular','ovulación estimada','lútea'],now=new Date();
+let y=now.getFullYear(),m=now.getMonth(),st=null,len=28,src='';
+function phase(dt){if(!st)return -1;const k=Math.floor((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-Date.UTC(st.y,st.m,st.d))/864e5);if(k<0)return -1;const x=k%len+1,o=len-14;return x<=5?0:x<o?1:x==o?2:3}
+function draw(){const g=$('#cg');g.replaceChildren();$('#cm').textContent=MN[m]+' '+y;
+['D','L','M','M','J','V','S'].forEach(t=>{const e=document.createElement('span');e.textContent=t;e.setAttribute('aria-hidden','true');g.append(e)});
+const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(let i=0;i<f;i++)g.append(document.createElement('span'));
+for(let i=1;i<=n;i++){const b=document.createElement('button'),p=phase(new Date(y,m,i)),is=st&&st.y==y&&st.m==m&&st.d==i;b.textContent=i+(p>=0?' '+'MFOL'[p]:'');if(p>=0)b.className='p'+p;b.setAttribute('aria-pressed',is?'true':'false');b.setAttribute('aria-label',i+' de '+MN[m]+(is?', inicio hipotético':'')+(p>=0?', fase '+FN[p]+' (aproximada)':''));b.onclick=()=>{st={y,m,d:i};src='Dato introducido por ti (solo en esta página)';draw()};g.append(b)}
+$('#cs').textContent=st?src+'. Inicio hipotético: '+st.d+' de '+MN[st.m]+'. Las fases son estimaciones educativas.':'Aún no hay fechas marcadas.'}
+segb('#cl',v=>{len=+v;draw()});
+$('#cp').onclick=()=>{m--;if(m<0){m=11;y--}draw()};$('#cn').onclick=()=>{m++;if(m>11){m=0;y++}draw()};
+$('#cd').onclick=()=>{y=now.getFullYear();m=now.getMonth();st={y,m,d:3};src='Ejemplo ficticio, no son datos reales';draw()};
+$('#cr').onclick=()=>{st=null;src='';draw()};
+draw();
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const calm=()=>document.body.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let counted=false;
+function cnt(){if(counted)return;counted=true;$$('[data-n]').forEach(b=>{const n=+b.dataset.n;if(calm())return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1000);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+const tg=$$('section .wrap>*:not(.num),.stats>div,.pq');
+tg.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*90+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;e.classList.add('in');io.unobserve(e);setTimeout(()=>{e.style.transitionDelay=''},1600);if(e.parentElement.classList.contains('stats'))cnt()}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+tg.forEach(e=>io.observe(e));
+/* productos */
+const ST='style="fill:var(--surface-alt);stroke:var(--heading)" stroke-width="3"',AC='style="fill:var(--accent)"';
+const PR=[['Toalla sanitaria',`<rect x="14" y="30" width="92" height="20" rx="10" ${ST}/><rect x="40" y="14" width="40" height="52" rx="20" ${ST}/><rect x="50" y="22" width="20" height="36" rx="10" ${AC} opacity=".6"/>`,'Pieza absorbente que se adhiere a la ropa interior y recoge el flujo fuera del cuerpo.','Se pega con el adhesivo hacia la tela. Elige tamaño y absorbencia según tu flujo.','Cámbiala con frecuencia, según el flujo y tu comodidad. Lávate las manos antes y después. Deséchala envuelta en la basura, no en el escusado.','No se inserta y es fácil de encontrar y usar.','Puede sentirse voluminosa o moverse; genera residuos.','Si hay irritación, ardor o mal olor persistentes, cambia de producto y consulta.'],
+['Tampón',`<rect x="22" y="28" width="62" height="24" rx="12" ${ST}/><rect x="84" y="32" width="18" height="16" rx="4" ${ST}/><path d="M22 40 Q8 40 6 62" fill="none" style="stroke:var(--accent)" stroke-width="3"/>`,'Cilindro absorbente que se coloca en el canal vaginal y absorbe el flujo dentro del cuerpo.','Se inserta con o sin aplicador, siguiendo las instrucciones del empaque. Usa la absorbencia mínima que necesites.','Lávate las manos antes y después. Cámbialo según lo que indique el empaque y tu flujo; no lo dejes más tiempo del indicado.','Discreto y útil para actividades como nadar.','Requiere aprender a colocarlo; no es adecuado dejarlo de más.','Síndrome de choque tóxico: es raro pero grave. Fiebre repentina, mareo, vómito o erupción: retira el tampón y busca atención urgente.'],
+['Copa menstrual',`<path d="M30 14 H90 Q90 52 60 58 Q30 52 30 14Z" ${ST}/><path d="M60 58 V74" style="stroke:var(--heading)" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="14" rx="30" ry="5" ${AC} opacity=".6"/>`,'Recipiente flexible, generalmente de silicona, que recolecta el flujo dentro de la vagina.','Se pliega, se inserta y se abre para sellar. Sigue las instrucciones del fabricante.','Se vacía según tu flujo y el fabricante. Lávala con agua y jabón suave. Entre ciclos, esterilízala como indique el fabricante.','Reutilizable y genera pocos residuos.','Tiene curva de aprendizaje; el tamaño debe ser adecuado.','Si hay dolor, molestia persistente o no puedes retirarla, pide orientación médica.'],
+['Ropa interior menstrual',`<path d="M16 18 H104 L96 50 Q60 74 24 50Z" ${ST}/><path d="M42 44 Q60 56 78 44" fill="none" ${AC} style="stroke:var(--accent)" stroke-width="5" stroke-linecap="round"/>`,'Prenda con capas absorbentes integradas, lavable y reutilizable.','Se usa como ropa interior; elige una absorbencia acorde a tu flujo.','Enjuágala con agua fría y lávala siguiendo la etiqueta del fabricante.','Reutilizable y sin inserciones.','Capacidad limitada; requiere lavado y secado.','Cámbiala si se siente muy húmeda; consulta si hay irritación frecuente.'],
+['Protector diario',`<rect x="14" y="30" width="92" height="20" rx="10" ${ST}/><rect x="34" y="36" width="52" height="8" rx="4" ${AC} opacity=".5"/>`,'Pieza delgada para flujo ligero, manchado o el flujo vaginal habitual.','Se pega a la ropa interior como una toalla delgada.','Cámbialo cuando se sienta húmedo; no es adecuado para sangrado abundante.','Delgado y discreto.','Poca absorción; usarlo siempre puede retener humedad.','Cambios fuertes en el flujo, olor o picazón: consulta, no los tapes con protectores.']];
+const LB=['Qué es','Cómo se usa','Higiene y cambio','Ventajas','Limitaciones','Seguridad'];
+const XD=[
+{t:[['Con alas','Tiras laterales que se doblan sobre la ropa interior para fijarla y evitar fugas por los lados.'],['Sin alas','Se sostiene solo con el adhesivo; suele ser más sencilla.'],['Ultradelgada','Perfil fino y discreto; la absorción depende del modelo.'],['Regular o gruesa','Más volumen, pensada para un flujo moderado.'],['Nocturna o larga','Más larga, sobre todo atrás, para cubrir mejor al estar acostada.'],['De tela reutilizable','Se lava y se reutiliza; sigue las indicaciones de lavado del fabricante.']],p:[['Capa superior','Está en contacto con la piel y deja pasar el flujo hacia el interior.',60,18],['Núcleo absorbente','Retiene el líquido.',60,40],['Alas','Se doblan sobre los lados de la ropa interior; solo existen en modelos con alas.',20,40],['Capa inferior y adhesivo','Barrera que evita que el flujo traspase a la ropa; la tira adhesiva se fija a la tela y se protege con un papel.',60,61]]},
+{t:[['Con aplicador','Un tubo guía facilita la colocación; puede ser de cartón o de plástico.'],['Sin aplicador','Se coloca con el dedo; genera menos residuos.'],['Distintas absorbencias','Ligera, regular, súper y otras; los nombres y rangos varían por fabricante. Usa la mínima que necesites.']],p:[['Cuerpo absorbente','Material comprimido que se expande al absorber el flujo.',50,40],['Cordón de retiro','Cuerda que queda fuera del cuerpo para retirarlo.',10,56],['Aplicador (tubo y émbolo)','Sirve para colocarlo; no existe en los modelos sin aplicador.',93,40]]},
+{t:[['Por tamaño o capacidad','Los fabricantes ofrecen tallas; elige según su guía.'],['Por firmeza','Más suave o más firme; cambia cómo se abre y la comodidad.'],['Por material','Silicona de grado médico, TPE o látex; evita el látex si tienes alergia.'],['Por tallo','Largo, corto o en anillo; ajústalo solo si el fabricante lo permite.']],p:[['Borde','Se abre contra las paredes vaginales y forma un sello suave.',60,14],['Cuerpo','Cavidad donde se recolecta el flujo.',60,34],['Orificios de ventilación','Pequeños agujeros cerca del borde; ayudan a liberar el vacío al retirarla y deben mantenerse limpios.',38,24],['Tallo','Ayuda a ubicar y retirar la copa.',60,70]]},
+{t:[['Por modelo','Bikini, culotte, talle alto, tanga o boxer; cambia la cobertura.'],['Por absorbencia','Ligera, media o abundante, según el fabricante.'],['Para deporte o natación','Existen modelos deportivos y trajes de baño; revisa para qué flujo están hechos.']],p:[['Elástico y cintura','Mantiene la prenda en su lugar.',60,18],['Tela exterior','Parte visible de la prenda.',28,36],['Zona absorbente','Varias capas que absorben el flujo.',60,50],['Barrera impermeable','Capa que ayuda a evitar fugas.',60,63]]},
+{t:[['Regular','Para flujo ligero diario.'],['Largo','Más cobertura.'],['Ultradelgado','Perfil fino.'],['Con forma para tanga','Más estrecho, diseñado para usarse con tanga.'],['Sin perfume','Algunas personas lo prefieren si tienen piel sensible.']],p:[['Capa superior','Toca la piel y deja pasar el flujo.',60,28],['Núcleo absorbente fino','Retiene el flujo ligero.',60,40],['Adhesivo y capa inferior','Fija el protector a la ropa interior y evita que traspase.',60,58]]}];
+function showX(i){const D=XD[i],pi=$('#pi'),NS='http://www.w3.org/2000/svg';pi.classList.remove('sw');void pi.getBoundingClientRect();pi.classList.add('sw');
+D.p.forEach((q,k)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','hs');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Parte '+(k+1)+': '+q[0]);g.innerHTML=`<circle cx="${q[2]}" cy="${q[3]}" r="6"/><text x="${q[2]}" y="${q[3]+2.5}" text-anchor="middle" font-size="7" font-weight="700">${k+1}</text>`;g.onclick=()=>part(i,k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();part(i,k)}};pi.append(g)});
+const ty=$('#pty');ty.replaceChildren(mk('h3','','Tipos'));const tc=mk('div','chips'),td=mk('p','','Elige un tipo para ver en qué se distingue.');td.setAttribute('aria-live','polite');td.style.marginTop='1rem';
+D.t.forEach((q,k)=>{const b=mk('button','chip',q[0]);b.setAttribute('aria-pressed','false');b.onclick=()=>{td.textContent=q[0]+': '+q[1];tc.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===k))};tc.append(b)});ty.append(tc,td);
+const pp=$('#ppt');pp.replaceChildren(mk('h3','','Partes'));const pc=mk('div','chips'),pd=mk('p','','Toca un número del dibujo o una parte para ver su función.');pc.id='pcs';pd.id='pd';pd.setAttribute('aria-live','polite');pd.style.marginTop='1rem';
+D.p.forEach((q,k)=>{const b=mk('button','chip',(k+1)+'. '+q[0]);b.setAttribute('aria-pressed','false');b.onclick=()=>part(i,k);pc.append(b)});pp.append(pc,pd)}
+function part(i,k){const q=XD[i].p[k];$('#pd').textContent=q[0]+': '+q[1];$$('#pcs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));$$('#pi .hs').forEach((g,j)=>g.classList.toggle('sel',j===k))}
+function showP(i){const q=PR[i];$('#pi').innerHTML=q[1];$('#pi').setAttribute('aria-label','Ilustración esquemática: '+q[0]);const c=$('#pp');c.replaceChildren(mk('h3','',q[0]));c.className='card pc rv in';for(let k=0;k<6;k++){c.append(mk('h4','',LB[k]),mk('p','',q[k+2]))}
+$$('#pk button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));showX(i)}
+PR.forEach((q,i)=>{const b=mk('button','chip',q[0]);b.onclick=()=>showP(i);$('#pk').append(b,' ')});showP(0);
+/* personas */
+const PS=[['Tengo dudas o quiero hablar',[['Una persona adulta de confianza','Madre, padre, tutor o tutora, tía, hermana mayor u otra persona con quien te sientas segura o seguro. Puedes empezar con: «Quiero hablar contigo de algo sobre mi cuerpo, ¿tienes un momento?»'],['Docente u orientación escolar','Pueden darte información confiable y ayudarte a hablar con tu familia o a llegar a servicios de salud.'],['Enfermería o servicio médico escolar','Si tu escuela lo tiene, resuelven dudas básicas y pueden canalizarte.'],['Centro de salud o unidad médica','En unidades de la Secretaría de Salud, el IMSS (UMF) o el ISSSTE puedes pedir orientación en salud sexual y reproductiva, según lo disponible en tu localidad.']]],
+['Tengo dolor o molestias',[['Médico o médica general, de familia o pediatra','Primer contacto para valorar el dolor, revisar tu historia y decidir si necesitas otros estudios.'],['Ginecología','Especialista en salud reproductiva; te pueden derivar si el dolor es intenso o frecuente.'],['Persona adulta de confianza','Pídele que te acompañe a la consulta si te da nervios.']]],
+['Mi ciclo cambió o sangro distinto',[['Médico o médica de primer contacto','Lleva anotadas las fechas de inicio, la duración y lo que notas. Es útil aunque creas que no es importante.'],['Ginecología','Si el cambio es marcado, persiste o hay sangrado muy abundante.'],['Servicio de salud más cercano','Puedes pedir orientación aunque no tengas una cita previa; pregunta por consulta de salud reproductiva.']]],
+['Me siento mal emocionalmente',[['Una persona de confianza','Contarlo a alguien ya ayuda. No necesitas tenerlo todo claro para empezar.'],['Orientación escolar o psicología','Pueden apoyarte o canalizarte a un servicio de salud mental.'],['Línea de la Vida: 800 911 2000','Línea de apoyo en salud mental y adicciones, atiende todos los días. Verifica el número vigente en el sitio oficial de la Secretaría de Salud.'],['Urgencias: 911','Si sientes que puedes hacerte daño o estás en peligro, llama de inmediato.']]],
+['Es urgente',[['Llama al 911','Dolor intenso repentino, desmayo, sangrado con debilidad importante o fiebre con malestar fuerte con un tampón puesto.'],['Acude a urgencias','Ve al hospital más cercano, acompañada o acompañado si es posible.'],['Avisa a un adulto','Pide ayuda a quien esté cerca; no esperes a que se pase.']]],
+['No tengo productos menstruales',[['Persona adulta de confianza','Pide ayuda para conseguir productos; es una necesidad básica, no hay nada de qué avergonzarse.'],['Docente, orientación o dirección escolar','Pregunta si la escuela puede apoyar con productos o con un espacio para cambiarte.'],['Centro de salud o servicios sociales','Pregunta por programas de apoyo disponibles en tu localidad.']]]];
+function showS(i){const r=$('#sr');r.replaceChildren();PS[i][1].forEach(x=>{const c=mk('div','card rv in');c.append(mk('h3','',x[0]),mk('p','',x[1]));r.append(c)});$$('#sk button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+PS.forEach((q,i)=>{const b=mk('button','chip',q[0]);b.onclick=()=>showS(i);$('#sk').append(b,' ')});showS(0);
+})();
+</script></body>
 </html>
